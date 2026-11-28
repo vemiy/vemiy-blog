@@ -41,8 +41,8 @@ const tiles = [
 							href={item.url}
 							title={item.name}
 							aria-label={item.name}
-							target={item.url.startsWith("http") ? "_blank" : undefined}
-							rel={item.url.startsWith("http") ? "noopener noreferrer" : undefined}
+							target={item.url.startsWith("mailto:") ? undefined : "_blank"}
+							rel={item.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
 						>
 							<Icon name={item.icon} />
 						</a>
