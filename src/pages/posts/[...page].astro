@@ -20,7 +20,7 @@ const heading =
 	page.currentPage === 1 ? "博客" : `博客 · ${page.currentPage}`;
 ---
 
-<MainGridLayout heading={heading} topbarTitle={heading}>
+<MainGridLayout heading={heading}>
   <PostPage page={page} />
   {
     page.total > page.size && (

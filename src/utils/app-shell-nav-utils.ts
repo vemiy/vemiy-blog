@@ -6,12 +6,13 @@
 /** 顶栏标题路由映射，顺序即优先级（更具体的路径需排在前面） */
 const TOPBAR_ROUTES: ReadonlyArray<{ prefix: string; label: string }> = [
 	{ prefix: "/posts/", label: "文章" },
-	{ prefix: "/archive", label: "文章" },
+	{ prefix: "/archive", label: "归档" },
 	{ prefix: "/categories", label: "分类" },
 	{ prefix: "/tags", label: "标签" },
 	{ prefix: "/series", label: "系列" },
 	{ prefix: "/search", label: "搜索" },
 	{ prefix: "/links", label: "友链" },
+	{ prefix: "/guestbook", label: "留言" },
 	{ prefix: "/tools", label: "工具" },
 	{ prefix: "/about", label: "关于" },
 	{ prefix: "/privacy", label: "隐私政策" },
@@ -21,6 +22,20 @@ const DEFAULT_LABEL = "首页";
 
 /** 按当前路径推导顶栏标题 */
 export function resolveTopbarLabel(pathname: string): string {
+	if (pathname === "/404" || pathname === "/404/") return "404";
+
+	// 首页分页
+	const homePage = pathname.match(/^\/(\d+)\/?$/);
+	if (homePage) return `首页 · ${homePage[1]}`;
+
+	// 文章列表与分页
+	if (pathname === "/posts" || pathname === "/posts/") return "博客";
+	const postPage = pathname.match(/^\/posts\/(\d+)\/?$/);
+	if (postPage) return `博客 · ${postPage[1]}`;
+
+	// 文章详情
+	if (/^\/posts\/[^/]+\/?$/.test(pathname)) return "文章";
+
 	const matched = TOPBAR_ROUTES.find((route) =>
 		pathname.startsWith(route.prefix),
 	);
