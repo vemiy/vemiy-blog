@@ -14,7 +14,14 @@ if (!aboutPost) {
 	throw new Error("About page content not found");
 }
 
+// 隐私政策内容
+const privacyPost = await getEntry("spec", "privacy");
+if (!privacyPost) {
+	throw new Error("Privacy page content not found");
+}
+
 const { Content } = await render(aboutPost);
+const { Content: PrivacyContent } = await render(privacyPost);
 
 const title = aboutPost.data.title || "关于";
 const description = aboutPost.data.description || profileConfig.bio;
@@ -35,6 +42,9 @@ const jsonLd = buildProfilePage({
     <AppPanel title={title} desc={description}>
         <Markdown class="mt-2">
             <Content />
+            <section id="privacy">
+                <PrivacyContent />
+            </section>
         </Markdown>
     </AppPanel>
 </MainGridLayout>
