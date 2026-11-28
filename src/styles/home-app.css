@@ -39,11 +39,17 @@
 	color: var(--content-meta);
 }
 
+.home-app__action-group {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	margin-top: 1.5rem;
+}
+
 .home-app__actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.7rem;
-	margin-top: 1.5rem;
 }
 
 .home-app__btn {
@@ -83,17 +89,18 @@
 	border-color: var(--primary);
 }
 
-.home-app__chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	margin-top: 1.2rem;
+.home-app__contacts {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 0.4rem;
 }
 
-.home-app__chips a {
-	padding: 0.22rem 0.7rem;
+.home-app__contacts a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1 / 1;
 	border-radius: 0.25rem;
-	font-size: 0.76rem;
 	color: var(--content-meta);
 	border: 1px solid var(--line-color);
 	transition:
@@ -101,7 +108,12 @@
 		border-color 0.18s ease;
 }
 
-.home-app__chips a:hover {
+.home-app__contacts a svg {
+	width: 80%;
+	height: 80%;
+}
+
+.home-app__contacts a:hover {
 	color: var(--primary);
 	border-color: color-mix(in srgb, var(--primary) 45%, transparent);
 }

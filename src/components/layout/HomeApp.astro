@@ -1,9 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
+import { profileConfig } from "@/config/profileConfig";
 import { getSortedPosts } from "@/utils/content-utils";
 import { getPostUrlBySlug } from "@/utils/url-utils";
 
 const posts = await getSortedPosts();
+const contacts = profileConfig.links;
 const latest = posts.slice(0, 4);
 
 const tiles = [
@@ -18,27 +20,34 @@ const tiles = [
 	<div class="home-app__hero">
 		<div class="home-app__intro">
 			<h1 class="home-app__title">
-				自托管、建站，<br />
-				<span>顺手记下来。</span>
+				欢迎来到<br />
+				<span>vemiyの小站</span>
 			</h1>
-			<p class="home-app__desc">
-				NAS、Cloudflare、静态博客与各种折腾。踩过的坑、验证过的方案，都写在这里。
-			</p>
-			<div class="home-app__actions">
-				<a class="home-app__btn home-app__btn--primary" href="/archives/">
-					<Icon name="material-symbols:article-outline-rounded" />
-					浏览文章
-				</a>
-				<a class="home-app__btn" href="/about/">
-					<Icon name="material-symbols:person-outline-rounded" />
-					关于我
-				</a>
-			</div>
-			<div class="home-app__chips">
-				<a href="/archives/?category=NAS">NAS</a>
-				<a href="/archives/?category=%E5%BB%BA%E7%AB%99">建站</a>
-				<a href="/archives/?category=%E8%BD%AF%E4%BB%B6">软件</a>
-				<a href="/categories/">全部分类</a>
+			<p class="home-app__desc">One more day.</p>
+			<div class="home-app__action-group">
+				<div class="home-app__actions">
+					<a class="home-app__btn home-app__btn--primary" href="/posts/">
+						<Icon name="material-symbols:article-outline-rounded" />
+						浏览文章
+					</a>
+					<a class="home-app__btn" href="/about/">
+						<Icon name="material-symbols:person-outline-rounded" />
+						关于我
+					</a>
+				</div>
+				<div class="home-app__contacts">
+					{contacts.map((item) => (
+						<a
+							href={item.url}
+							title={item.name}
+							aria-label={item.name}
+							target={item.url.startsWith("http") ? "_blank" : undefined}
+							rel={item.url.startsWith("http") ? "noopener noreferrer" : undefined}
+						>
+							<Icon name={item.icon} />
+						</a>
+					))}
+				</div>
 			</div>
 		</div>
 
