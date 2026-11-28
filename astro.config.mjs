@@ -135,9 +135,9 @@ export default defineConfig({
 				visible: true,
 			},
 			accessibility: true,
-			// 换页保留旧样式表至新样式表加载完成，页内 style 标签按页替换
+			// 换页保留旧样式表与 Twikoo 运行时注入的样式
 			updateHead: {
-				persistTags: "link[rel=stylesheet]",
+				persistTags: "link[rel=stylesheet], style[data-twikoo]",
 				awaitAssets: true,
 			},
 			updateBodyClass: false,

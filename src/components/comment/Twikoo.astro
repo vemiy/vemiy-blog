@@ -50,6 +50,19 @@ const config = {
     });
   }
 
+  // 合并换页时重复注入的运行时样式
+  if (!window.__twikooStyleWatch) {
+    window.__twikooStyleWatch = true;
+    const dropDuplicateStyle = function () {
+      const styles = document.querySelectorAll("style[data-twikoo]");
+      for (let i = 1; i < styles.length; i += 1) styles[i].remove();
+    };
+    new MutationObserver(dropDuplicateStyle).observe(document.head, {
+      childList: true,
+    });
+    dropDuplicateStyle();
+  }
+
   document.addEventListener("swup:content:replace", initTwikoo);
   document.addEventListener("astro:page-load", initTwikoo);
   if (document.readyState === "loading") {
