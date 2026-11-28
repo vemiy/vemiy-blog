@@ -42,15 +42,14 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "material-symbols:link-rounded",
 	});
 
-	// 关于及其子菜单
+	// 留言
+	links.push(LinkPresets.Guestbook);
+
+	// 关于
 	links.push({
 		name: "关于",
-		url: "#",
+		url: "/about/",
 		icon: "material-symbols:person-outline-rounded",
-		children: [
-			{ name: "关于", url: "/about/" },
-			{ name: "隐私", url: "/privacy/" },
-		],
 	});
 
 	return { links } as NavBarConfig;
