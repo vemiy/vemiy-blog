@@ -119,6 +119,12 @@ export const friendsConfig: FriendGroup[] = [
 				imgurl: "https://blog.tsh520.cn/assets/ziyuan/tx.webp",
 				desc: "如果你喜欢，那么欢迎来到我的世界！",
 			},
+			{
+				title: "小萝卜の博客",
+				siteurl: "https://www.milobo.moe/",
+				imgurl: "https://www.milobo.moe/myfile/milobo.webp",
+				desc: "致瞬息万变之物，及亘古不变之物",
+			},
 		],
 	},
 	{
@@ -151,14 +157,7 @@ export const friendsConfig: FriendGroup[] = [
 		id: "invalid",
 		name: "失效链接",
 		weight: 80,
-		items: [
-			{
-				title: "小萝卜の博客",
-				siteurl: "https://www.milobo.moe/",
-				imgurl: "https://www.milobo.moe/myfile/milobo.webp",
-				desc: "致瞬息万变之物，及亘古不变之物",
-			},
-		],
+		items: [],
 	},
 ];
 
