@@ -159,6 +159,39 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 <html lang={siteLang} class="bg-(--page-bg) text-[14px] md:text-[16px]" data-wallpaper-mode={backgroundWallpaper.mode} data-fullscreen-layout={fullscreenLayout} data-has-wallpaper={hasWallpaper ? "" : undefined} data-tag-style={siteConfig.tagStyle ?? "pill"} data-category-style={siteConfig.categoryStyle ?? "rectangle"}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      // 换页重执行脚本时，同一事件处理器只绑定一次
+      (function () {
+        if (window.__swupListenerGuard) return;
+        window.__swupListenerGuard = true;
+        var bound = new WeakMap();
+        var add = EventTarget.prototype.addEventListener;
+        EventTarget.prototype.addEventListener = function (type, listener, options) {
+          if ((this === window || this === document) && typeof listener === "function") {
+            var source = String(listener);
+            if (source.indexOf("[native code]") === -1) {
+              var key;
+              try {
+                var caller = (new Error()).stack.split(String.fromCharCode(10))[2] || "";
+                key = String(type) + "|" + caller.trim() + "|" + JSON.stringify(options || false) + "|" + source.slice(0, 200);
+              } catch (error) {
+                key = "";
+              }
+              if (key) {
+                var set = bound.get(this);
+                if (!set) {
+                  set = new Set();
+                  bound.set(this, set);
+                }
+                if (set.has(key)) return;
+                set.add(key);
+              }
+            }
+          }
+          return add.call(this, type, listener, options);
+        };
+      })();
+    </script>
     <style is:inline>
 			@layer properties, theme, base, components, utilities;
 		</style>
@@ -288,6 +321,8 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
         }}
       >
         (function() {
+          if (window.__refPolicyObserver) return;
+          window.__refPolicyObserver = true;
           const domains = JSON.parse(noReferrerDomains);
 
           // 域名匹配函数，支持通配符
