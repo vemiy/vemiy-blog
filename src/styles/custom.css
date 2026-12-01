@@ -14,7 +14,7 @@
 }
 
 /* 文章列表卡片：列表项样式，透明 + 细线，悬停填充 */
-.post-card-wrapper.card-base {
+#post-list-container .post-card-wrapper.card-base {
 	border: 1px solid var(--line-divider);
 	border-radius: 0;
 	background: transparent;
@@ -23,7 +23,7 @@
 		background-color 0.2s ease;
 }
 
-.post-card-wrapper.card-base:hover {
+#post-list-container .post-card-wrapper.card-base:hover {
 	border-color: var(--primary);
 	background: var(--card-bg);
 }
