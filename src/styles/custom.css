@@ -1,5 +1,10 @@
 /* 站点自定义覆盖样式 */
 
+/* 暗色模式下的浏览器配色 */
+html.dark {
+	color-scheme: dark;
+}
+
 /* 暗色背景改为中性黑 */
 :root.dark {
 	--page-bg: oklch(0.17 0 0);
