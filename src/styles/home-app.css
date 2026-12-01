@@ -220,17 +220,16 @@
 	flex-direction: column;
 	gap: 0.55rem;
 	padding: 1.1rem 1.15rem;
-	border: 2px solid var(--line-color);
-	border-radius: 0.25rem;
-	background: var(--card-bg);
+	border: 1px solid var(--line-divider);
+	background: transparent;
 	transition:
 		border-color 0.18s ease,
 		background 0.18s ease;
 }
 
 .home-app__card:hover {
-	border-color: color-mix(in srgb, var(--primary) 55%, var(--line-color));
-	background: var(--btn-plain-bg-hover);
+	border-color: var(--primary);
+	background: var(--card-bg);
 }
 
 .home-app__card-top {

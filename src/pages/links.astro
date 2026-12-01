@@ -66,16 +66,13 @@ const description = friendsPageConfig.description;
       ) : (
         <friend-list>
           {/* 搜索与分组筛选 */}
-          <div class="relative mb-3">
-            <Icon
-              name="material-symbols:search"
-              class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500 text-lg pointer-events-none"
-            />
+          <div class="app-search mb-3">
+            <Icon name="material-symbols:search" class="app-search__icon" />
             <input
               type="text"
               data-search
               placeholder={i18n(I18nKey.searchFriends)}
-              class="w-full pl-10 pr-4 py-2.5 border border-(--line-divider) bg-transparent text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 focus:border-(--primary) focus:ring-1 focus:ring-(--primary) outline-none transition-all duration-200 text-sm"
+              class="app-search__input"
             />
           </div>
 
@@ -255,7 +252,7 @@ const description = friendsPageConfig.description;
 
         <div class="friends-info grid grid-cols-1 md:grid-cols-2 gap-2 mb-6">
           {siteInfoRows.map((row) => (
-            <div class="flex items-center justify-between gap-2 bg-black/5 dark:bg-white/5 px-3 py-2">
+            <div class="flex items-center justify-between gap-2 border border-(--line-divider) px-3 py-2">
               <div class="min-w-0">
                 <p class="text-[0.65rem] text-neutral-400 dark:text-neutral-500 mb-0.5">
                   {row.label}
@@ -283,7 +280,7 @@ const description = friendsPageConfig.description;
               </button>
             </div>
           ))}
-          <div class="flex items-center justify-end gap-2 bg-black/5 dark:bg-white/5 px-3 py-2">
+          <div class="flex items-center justify-end gap-2 border border-(--line-divider) px-3 py-2">
             <button
               type="button"
               data-copy={siteInfoAllText}
@@ -319,7 +316,7 @@ const description = friendsPageConfig.description;
           先将本站加入你的友链页面，再到评论区按以下格式留言，审核通过后会加入列表：
         </p>
         <div class="friends-template-wrap relative">
-          <pre class="friends-template bg-black/5 dark:bg-white/5 p-4 pr-12 overflow-x-auto text-xs leading-relaxed"><code>{friendsApplyTemplate}</code></pre>
+          <pre class="friends-template border border-(--line-divider) p-4 pr-12 overflow-x-auto text-xs leading-relaxed"><code>{friendsApplyTemplate}</code></pre>
           <button
             type="button"
             data-copy={friendsApplyTemplate}

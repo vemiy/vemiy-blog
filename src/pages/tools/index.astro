@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import { tools } from "@/data/tools";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/pages/tools-common.css";
@@ -11,16 +12,20 @@ const description = "在线小工具集合：随机字符串、图片取色、�
   <header class="vemiy-tools-head">
     <h2 class="vemiy-tools-title">{title}</h2>
   </header>
-  <input
-    id="vemiyToolsSearch"
-    class="vemiy-tools-search"
-    type="text"
-    placeholder="搜索工具..."
-  />
+  <div class="app-search mb-3">
+    <Icon name="material-symbols:search" class="app-search__icon" />
+    <input id="vemiyToolsSearch" class="app-search__input" type="text" placeholder="搜索工具..." />
+  </div>
   <div id="vemiyToolsList" class="vemiy-tools-list">
     {
       tools.map((tool) => (
-        <a class="vemiy-tools-item" href={tool.href}>
+        <a class="vemiy-tools-item group" href={tool.href}>
+          {/* 悬停时的主题色底纹 */}
+          <div class="vemiy-tools-tint" aria-hidden="true" />
+
+          {/* 卡片右上角的外链图标 */}
+          <Icon name="material-symbols:arrow-outward-rounded" class="vemiy-tools-arrow" />
+
           <div class="vemiy-tools-icon" aria-hidden="true">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -59,76 +64,110 @@ const description = "在线小工具集合：随机字符串、图片取色、�
     font-size: 0.88rem;
     opacity: 0.65;
   }
-  .vemiy-tools-search {
-    display: block;
-    width: 100%;
-    border: 2px solid var(--line-color);
-    border-radius: var(--app-radius-card);
-    background: var(--app-glass-bg);
-    color: inherit;
-    outline: none;
-    transition: 0.2s;
-    padding: 0.82rem 1rem;
-    font-size: 0.95rem;
-    margin-bottom: 0.8rem;
-  }
-  .vemiy-tools-search:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(73, 177, 245, 0.12);
-  }
   .vemiy-tools-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.8rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.75rem;
   }
   .vemiy-tools-item {
+    position: relative;
+    overflow: hidden;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     min-width: 0;
-    gap: 0.9rem;
+    gap: 0.75rem;
     text-decoration: none !important;
     color: inherit !important;
-    padding: 1rem 1.1rem;
-    border: 2px solid var(--line-color);
-    border-radius: var(--app-radius-card);
-    background: var(--app-glass-bg);
-    transition: border-color 0.2s ease;
+    padding: 0.625rem;
+    border: 1px solid var(--line-divider);
+    background: transparent;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
   }
   .vemiy-tools-item:hover {
     color: inherit !important;
     text-decoration: none !important;
     border-color: var(--primary);
+    background: var(--card-bg);
+  }
+  /* 悬停底纹 */
+  .vemiy-tools-tint {
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .vemiy-tools-item:hover .vemiy-tools-tint {
+    opacity: 0.05;
+  }
+  /* 右上角外链图标 */
+  .vemiy-tools-arrow {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    font-size: 1.125rem;
+    color: var(--primary);
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+    pointer-events: none;
+  }
+  .vemiy-tools-item:hover .vemiy-tools-arrow {
+    opacity: 1;
+    transform: none;
   }
   .vemiy-tools-icon {
-    width: 22px;
+    width: 4rem;
+    height: 4rem;
     flex-shrink: 0;
-    opacity: 0.92;
-    margin-top: 0.02rem;
-    text-align: center;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
   }
   .vemiy-tools-icon svg {
-    width: 1.1em;
-    height: 1.1em;
+    width: 1.6rem;
+    height: 1.6rem;
     fill: currentColor;
     display: block;
   }
   .vemiy-tools-text {
     min-width: 0;
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.125rem;
   }
   .vemiy-tools-name {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.5;
-    margin-bottom: 0.18rem;
+    color: var(--deep-text);
+    padding-right: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
+  }
+  .vemiy-tools-item:hover .vemiy-tools-name {
+    color: var(--primary);
   }
   .vemiy-tools-desc {
-    font-size: 0.88rem;
-    line-height: 1.7;
-    opacity: 0.68;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--content-meta);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.5rem;
   }
   .vemiy-tools-empty {
     display: none;
@@ -140,21 +179,11 @@ const description = "在线小工具集合：随机字符串、图片取色、�
     .vemiy-tools-list {
       grid-template-columns: 1fr;
     }
-    .vemiy-tools-search {
-      font-size: 0.92rem;
-      padding: 0.75rem 0.9rem;
-    }
     .vemiy-tools-name {
       font-size: 0.96rem;
     }
     .vemiy-tools-desc {
       font-size: 0.84rem;
-    }
-    .vemiy-tools-item {
-      gap: 0.75rem;
-    }
-    .vemiy-tools-icon {
-      width: 20px;
     }
   }
 </style>

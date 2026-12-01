@@ -2,7 +2,6 @@
 import { getEntry, render } from "astro:content";
 import Comment from "@components/comment/index.astro";
 import Markdown from "@components/common/Markdown.astro";
-import { Icon } from "astro-icon/components";
 import { commentConfig, siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
@@ -34,27 +33,16 @@ const description = i18n(I18nKey.guestbookDescription);
 ---
 
 <MainGridLayout title={title} description={description}>
-  <div class="flex w-full rounded-(--radius-large) overflow-hidden relative">
-    <div class="card-base z-10 px-9 py-6 relative w-full">
-      <!-- 页面标题和描述 -->
-      <div class={hasContent ? "mb-8" : ""}>
-        <div class="page-heading">
-          <div class="page-icon" aria-hidden="true">
-            <Icon name="material-symbols:chat" />
-          </div>
-          <div>
-            <h2>{title}</h2>
-            {description && <p>{description}</p>}
-          </div>
-        </div>
-      </div>
-      {hasContent && (
-        <Markdown class="mt-2">
-          <Content />
-        </Markdown>
-      )}
-    </div>
-  </div>
+  <header class="app-page-head">
+    <h2 class="app-page-title">{title}</h2>
+    {description && <p class="app-page-desc">{description}</p>}
+  </header>
+
+  {hasContent && (
+    <Markdown class="mt-2">
+      <Content />
+    </Markdown>
+  )}
 
   <!-- 评论区 -->
   <div class="mt-4">
