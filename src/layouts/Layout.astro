@@ -211,6 +211,14 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
           replays={analyticsConfig.umamiAnalytics.replays}
           />
         )}
+    <!-- Cloudflare Web Analytics -->
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "6adf53ace8ad44c8a67dccf7849f1ddc"}'
+    ></script>
+
         {analyticsConfig?.la51Analytics?.Id && (
             <La51Analytics
             analyticsId={analyticsConfig.la51Analytics.Id}
