@@ -3,7 +3,7 @@ import { musicPlayerConfig } from "@/config/musicConfig";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 
-// MusicPlayer 的视图控制脚本只需要发一份：页面上可能同时有导航栏面板和侧栏
+// 音乐视图控制脚本只需要发一份：页面上可能同时有导航栏面板和侧栏
 // 两个 widget，脚本内容除 widgetId 外完全一致。这里统一发一次，由脚本自己
 // 遍历所有 .music-player-widget 初始化。
 //
@@ -989,7 +989,7 @@ const viewConfigStr = JSON.stringify({
 <style>
     /* Now-playing equalizer bars —— 样式必须跟 <template> 待在同一个组件里：
        Astro 的作用域 class 是编译期打在模板元素上的，克隆出来的条目带的是本组件的
-       hash，规则写在 MusicPlayer.astro 里会匹配不上。 */
+       hash，写在其它组件里会匹配不上。 */
     .eq-bars .eq-bar {
         animation: eq-bounce 1.2s ease-in-out infinite;
     }

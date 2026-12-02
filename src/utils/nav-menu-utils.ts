@@ -2,7 +2,7 @@ import { navBarConfig, siteConfig } from "@/config";
 import type { NavBarLink } from "@/types/navBarConfig";
 import { resolveNavbarLinks } from "@/utils/navbar-i18n";
 
-/** 解析导航栏链接：按 siteConfig.pages 过滤 + i18n 名称解析。Navbar 与 NavMenuPanel 共用。 */
+/** 解析导航栏链接：按 siteConfig.pages 过滤 + i18n 名称解析。侧栏菜单共用。 */
 export function resolveNavMenuLinks(): NavBarLink[] {
 	const pages = siteConfig.pages;
 

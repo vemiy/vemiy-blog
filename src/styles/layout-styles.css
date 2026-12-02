@@ -470,7 +470,7 @@ body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen .scroll-down-indicato
     transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-/* 首页下滑超过一定距离后隐藏滚动指示器（ScrollDownIndicator 脚本添加 .hide 类） */
+/* 首页下滑超过一定距离后隐藏滚动指示器 */
 #wallpaper-wrapper.wallpaper-fullscreen .scroll-down-indicator.hide {
     opacity: 0 !important;
     visibility: hidden;

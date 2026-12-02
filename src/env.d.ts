@@ -8,22 +8,8 @@ declare global {
 		readonly PUBLIC_DISPLAY_SETTINGS?: string;
 	}
 
-	interface ITOCManager {
-		init: () => void;
-		render: () => void;
-		attach: () => void;
-		cleanup: () => void;
-	}
-
 	interface Window {
-		SidebarTOC: {
-			manager: ITOCManager | null;
-		};
-		tocInternalNavigation: boolean;
 		// swup is defined in global.d.ts
-		// biome-ignore lint/suspicious/noExplicitAny: External library without types
-		spine: any;
-		closeAnnouncement: () => void;
 		// __fireflyMusic type is defined in global.d.ts
 		semifullScrollHandler?: (() => void) | undefined;
 		initSemifullScrollDetection?: () => void;
