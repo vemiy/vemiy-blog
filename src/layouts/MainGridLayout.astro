@@ -16,7 +16,7 @@ import Layout from "./Layout.astro";
 
 import "@/styles/expressive-code.css";
 import "@/styles/app-shell.css";
-import "@/styles/article-toc.css";
+
 
 interface Props {
 	title?: string;
@@ -101,7 +101,7 @@ const topbarLabel = topbarTitle ?? resolveTopbarLabel(Astro.url.pathname);
         <div id="content-wrapper" class="transition-leaving app-shell__wrapper">
           <slot />
         </div>
-        {articleDetail && <ArticleToc />}
+        {articleDetail && <ArticleToc headings={headings} encrypted={encrypted} />}
       </main>
     </div>
   </div>
@@ -113,12 +113,46 @@ const topbarLabel = topbarTitle ?? resolveTopbarLabel(Astro.url.pathname);
 
 <NavMenuPanel links={resolveNavMenuLinks()} />
 
-<!--
-    触屏设备上让代码块的复制按钮默认隐藏，点一下代码块才显形。
-    expressive-code 没给 <pre> 加 tabindex，点击代码区不会产生焦点，
-    所以纯 CSS 的 :focus-within 拿不到这个状态，只能在这里补一个类。
-    显隐规则见 src/styles/expressive-code.css 的 @media (hover: none) 段。
--->
+<script is:inline>
+	(() => {
+		// 代码块折叠按钮初始化
+		const PREVIEW_LINES = 8;
 
+		function initCollapse() {
+			document.querySelectorAll(".ec-collapse").forEach((frame) => {
+				const line = frame.querySelector(".ec-line");
+				if (!frame.style.getPropertyValue("--ec-collapse-preview-height") && line) {
+					const lineHeight = line.getBoundingClientRect().height || 22;
+					frame.style.setProperty(
+						"--ec-collapse-preview-height",
+						`${Math.round(lineHeight * PREVIEW_LINES + 40 + 16)}px`,
+					);
+				}
+
+				frame
+					.querySelectorAll(".ec-collapse__toggle, .ec-collapse__header-toggle")
+					.forEach((button) => {
+						if (button.dataset.init) return;
+						button.dataset.init = "true";
+						button.addEventListener("click", (event) => {
+							event.preventDefault();
+							const collapsed = frame.classList.contains("ec-collapse--collapsed");
+							frame.classList.toggle("ec-collapse--collapsed", !collapsed);
+							frame.classList.toggle("ec-collapse--expanded", collapsed);
+							frame
+								.querySelectorAll(".ec-collapse__toggle, .ec-collapse__header-toggle")
+								.forEach((element) => {
+									element.setAttribute("aria-expanded", collapsed ? "true" : "false");
+								});
+						});
+					});
+			});
+		}
+
+		initCollapse();
+		document.addEventListener("astro:page-load", initCollapse);
+		document.addEventListener("swup:content:replace", () => requestAnimationFrame(initCollapse));
+	})();
+</script>
 
 </Layout>

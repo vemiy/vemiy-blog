@@ -46,21 +46,56 @@
     --ec-collapse-bg-color: var(--ec-frm-trmBg);
   }
 
-  /* 折叠按钮样式适配主题色和亮暗色 */
-  /* 只针对底部的toggle按钮，不改header-toggle */
+  /* 折叠按钮只保留一个箭头，收起时朝下，展开时朝上 */
   .ec-collapse__toggle {
-    color: var(--btn-content) !important;
-    background-color: var(--btn-regular-bg) !important;
-    border-color: var(--line-color) !important;
-    opacity: var(--opacity-80) !important;
+    color: rgba(144, 164, 174, 0.9) !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    opacity: 1 !important;
 
     &:hover {
-      background-color: var(--btn-regular-bg-hover) !important;
+      color: var(--primary) !important;
+      background: transparent !important;
     }
 
     &:active {
-      background-color: var(--btn-regular-bg-active) !important;
+      background: transparent !important;
     }
+  }
+
+  /* 收起时整条覆盖在代码块底部，展开时是代码块下方的一整行 */
+  .ec-collapse--collapsed .ec-collapse__toggle {
+    bottom: 0 !important;
+  }
+
+  .ec-collapse--expanded .ec-collapse__toggle {
+    position: relative !important;
+  }
+
+  .ec-collapse__toggle > span {
+    display: none !important;
+  }
+
+  .ec-collapse__toggle .ec-collapse__icon {
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8.5 12 15.5 19 8.5'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8.5 12 15.5 19 8.5'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+  }
+
+  .ec-collapse__toggle .ec-collapse__icon path {
+    display: none;
   }
 }
 
@@ -246,49 +281,6 @@ body.wallpaper-transparent .expressive-code .ec-collapse__gradient {
   font-size: 0.75rem;
 }
 
-/* ── 触屏设备：默认隐藏，点一下代码块才显形 ── */
-/*
- * 原生的 mobile-first 样式在无 hover 的设备上让按钮常驻显示，这里改成
- * 「点一次代码块才显形，再点一次才复制」，并让语言徽章的让位/淡出行为
- * 与桌面端一致。
- *
- * 之所以要靠 .ff-copy-revealed 这个类而不是 :focus-within：
- * expressive-code 没有给 <pre> 加 tabindex，点击代码区不会产生焦点，
- * 纯 CSS 拿不到「代码块被点过」这个状态。加类的委托脚本在
- * src/layouts/MainGridLayout.astro 里。
- *
- * 隐藏期间一并关掉 pointer-events，避免误触到看不见的按钮。
- */
-@media (hover: none) {
-  .expressive-code .frame .copy button {
-    opacity: var(--opacity-0);
-    pointer-events: none;
-  }
-
-  .expressive-code .frame.ff-copy-revealed .copy button,
-  .expressive-code .frame .copy:has(.feedback.show) button {
-    opacity: var(--opacity-100);
-    pointer-events: auto;
-  }
-
-  /*
-   * 语言徽章与复制按钮同处右上角，行为对齐桌面端：徽章不为按钮预留位置，
-   * 按钮显形时徽章淡出。
-   *
-   * expressive-code-language-badge 在触屏下给徽章加了 margin-right: 3rem
-   * 来给常驻的复制按钮让位，按钮改成点击显形后这段留白就没有意义了。
-   * 这里用 `figure.frame` 多带一个元素选择器压过插件的 `.frame`，
-   * 不必堆 !important。
-   */
-  .expressive-code figure.frame [data-language]::before {
-    margin-right: 0;
-  }
-
-  .expressive-code figure.frame.ff-copy-revealed [data-language]::before {
-    opacity: var(--opacity-0);
-  }
-}
-
 /* ── 尊重系统的减少动效偏好 ── */
 @media (prefers-reduced-motion: reduce) {
   .expressive-code .frame .copy button,
@@ -300,4 +292,131 @@ body.wallpaper-transparent .expressive-code .ec-collapse__gradient {
   .expressive-code .frame .copy button:active {
     transform: none;
   }
+}
+
+/* ===== 代码块外观 ===== */
+
+/* 代码块主题变量 */
+html.dark .expressive-code {
+  --ff-code-bg: #171717;
+  --ec-brdRad: 0.375rem;
+  --ec-brdWd: 1px;
+  --ec-brdCol: var(--line-divider);
+  --ec-codeBg: var(--ff-code-bg);
+  --ec-frm-edBg: var(--ff-code-bg);
+  --ec-frm-trmBg: var(--ff-code-bg);
+  --ec-frm-edTabBg: var(--codeblock-topbar-bg);
+  --ec-frm-trmTtbBg: var(--codeblock-topbar-bg);
+}
+
+/* 页眉 */
+html.dark .expressive-code .frame .header {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px;
+  background: var(--ff-code-bg);
+  border: 1px solid var(--ec-brdCol);
+  border-radius: calc(var(--ec-brdRad) + var(--ec-brdWd))
+    calc(var(--ec-brdRad) + var(--ec-brdWd)) 0 0;
+}
+
+/* 终端窗口圆点 */
+html.dark .expressive-code .frame.is-terminal .header::before {
+  display: none !important;
+}
+
+/* 页眉底部描边 */
+html.dark .expressive-code .frame .header::after {
+  display: none !important;
+}
+
+/* 语言标签 */
+html.dark .expressive-code [data-language]::before {
+  left: 8px !important;
+  right: auto !important;
+  top: 0 !important;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #90a4ae !important;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Lato, Roboto,
+    "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1 !important;
+  text-transform: uppercase;
+  opacity: 1 !important;
+  transform: translateY(-0.5px);
+  transition: none !important;
+  pointer-events: none;
+}
+
+/* 复制按钮容器 */
+html.dark .expressive-code .frame > .copy {
+  inset-block-start: 0;
+  inset-inline-end: 8px;
+  height: 40px;
+  align-items: center;
+}
+
+/* 复制按钮 */
+html.dark .expressive-code .frame .copy button {
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0;
+  gap: 0;
+  align-self: center;
+  border: 1px solid var(--line-color);
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--card-bg) 70%, transparent);
+  opacity: 0.9 !important;
+  pointer-events: auto !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html.dark .expressive-code .frame .copy button:hover {
+  opacity: 1 !important;
+  background: var(--btn-regular-bg);
+}
+
+html.dark .expressive-code .frame .copy button:active {
+  background: var(--btn-regular-bg-active);
+}
+
+/* 复制按钮图标 */
+html.dark .expressive-code .frame .copy button::after {
+  margin: 0 !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-size: 1rem 1rem !important;
+  mask-size: 1rem 1rem !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+}
+
+/* 复制成功状态 */
+html.dark .expressive-code .frame .copy:has(.feedback.show) button {
+  border-color: var(--line-color);
+  background: var(--btn-regular-bg);
+}
+
+html.dark .expressive-code .frame .copy:has(.feedback.show) button::after {
+  background-color: var(--btn-content);
+}
+
+html.dark .expressive-code .frame .copy .feedback {
+  display: none !important;
+}
+
+/* 页眉内的展开按钮 */
+html.dark .expressive-code .ec-collapse__header-toggle {
+  display: none !important;
 }
