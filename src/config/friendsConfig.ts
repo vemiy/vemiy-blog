@@ -125,6 +125,24 @@ export const friendsConfig: FriendGroup[] = [
 				imgurl: "https://www.milobo.moe/myfile/milobo.webp",
 				desc: "致瞬息万变之物，及亘古不变之物",
 			},
+			{
+				title: "北杉札记",
+				siteurl: "https://northcedar.top",
+				imgurl: "https://northcedar.top/my-avatar.jpg",
+				desc: "莱茵生命风格的技术、摄影博客",
+			},
+			{
+				title: "Qian",
+				siteurl: "https://blogqian.com",
+				imgurl: "https://blogqian.com/avatar.png",
+				desc: "From codes to clouds.",
+			},
+			{
+				title: "zeroanon",
+				siteurl: "https://zeroanon.com",
+				imgurl: "https://avatars.githubusercontent.com/u/119206123?v=4",
+				desc: "不做圣经里腐朽的诗集，要做禁书里最惊世骇俗的篇章",
+			},
 		],
 	},
 	{
