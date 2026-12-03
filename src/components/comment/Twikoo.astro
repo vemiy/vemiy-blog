@@ -50,6 +50,31 @@ const config = {
     });
   }
 
+  // 将 Twikoo 接口的网络异常转换为可读提示
+  if (!window.__twikooFetchPatch) {
+    window.__twikooFetchPatch = true;
+    var twikooHost = "";
+    try {
+      twikooHost = new URL(config.envId).host;
+    } catch (error) {}
+    var rawFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      var requestUrl =
+        typeof input === "string" ? input : input && input.url ? input.url : "";
+      var isTwikooRequest =
+        twikooHost !== "" && requestUrl.indexOf(twikooHost) !== -1;
+      return rawFetch(input, init).catch(function (error) {
+        if (!isTwikooRequest || (error && error.name === "AbortError")) {
+          throw error;
+        }
+        return new Response("请求失败：可能触发了访问频率限制，请稍后重试", {
+          status: 429,
+          headers: { "Content-Type": "text/plain; charset=utf-8" },
+        });
+      });
+    };
+  }
+
   // 合并换页时重复注入的运行时样式
   if (!window.__twikooStyleWatch) {
     window.__twikooStyleWatch = true;
