@@ -26,12 +26,10 @@ const DISABLED_SETTINGS: DisplaySettingsConfig = {
 	cardFollowThemeSwitchable: false,
 	wallpaperModeSwitchable: false,
 	fullscreenLayoutSwitchable: false,
-	wavesSwitchable: false,
 	gradientSwitchable: false,
 	bannerTitleSwitchable: false,
 	bannerCarouselSwitchable: false,
 	overlaySwitchable: false,
-	sakuraSwitchable: false,
 };
 
 // 读取总开关环境变量

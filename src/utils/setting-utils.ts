@@ -17,7 +17,6 @@ import {
 	backgroundWallpaper,
 	displaySettingsConfig,
 	expressiveCodeConfig,
-	sakuraConfig,
 	siteConfig,
 } from "../config";
 import { isHomePage as checkIsHomePage } from "./layout-utils";
@@ -608,64 +607,6 @@ export function applyStoredOverlaySettingsToDocument(): void {
 	applyOverlayCardOpacityToDocument(getStoredOverlayCardOpacity());
 }
 
-// Waves animation functions
-export function getDefaultWavesEnabled(): boolean {
-	const wavesConfig = backgroundWallpaper.common?.waves?.enable;
-	if (typeof wavesConfig === "object") {
-		// 如果是分设备配置，检查当前设备
-		const isMobile =
-			typeof window !== "undefined" ? window.innerWidth < 768 : false;
-		return isMobile
-			? (wavesConfig.mobile ?? false)
-			: (wavesConfig.desktop ?? false);
-	}
-	return wavesConfig ?? false;
-}
-
-export function getStoredWavesEnabled(): boolean {
-	if (
-		typeof localStorage === "undefined" ||
-		typeof localStorage.getItem !== "function"
-	) {
-		return getDefaultWavesEnabled();
-	}
-	const stored = localStorage.getItem("wavesEnabled");
-	if (stored === null) {
-		return getDefaultWavesEnabled();
-	}
-	return stored === "true";
-}
-
-export function setWavesEnabled(enabled: boolean): void {
-	if (
-		typeof localStorage === "undefined" ||
-		typeof localStorage.setItem !== "function"
-	) {
-		return;
-	}
-	localStorage.setItem("wavesEnabled", String(enabled));
-	applyWavesEnabledToDocument(enabled);
-}
-
-export function applyWavesEnabledToDocument(enabled: boolean): void {
-	if (typeof document === "undefined") {
-		return;
-	}
-	// 更新 html 属性，CSS 会立即生效
-	document.documentElement.setAttribute("data-waves-enabled", String(enabled));
-	// 同时更新元素样式（兼容性）
-	const wavesElement = document.getElementById("header-waves");
-	if (wavesElement) {
-		if (enabled) {
-			wavesElement.style.display = "";
-			wavesElement.classList.remove("waves-disabled");
-		} else {
-			wavesElement.style.display = "none";
-			wavesElement.classList.add("waves-disabled");
-		}
-	}
-}
-
 // Gradient transition functions
 export function getDefaultGradientEnabled(): boolean {
 	const gradientConfig = backgroundWallpaper.common?.gradient?.enable;
@@ -722,37 +663,6 @@ export function applyGradientEnabledToDocument(enabled: boolean): void {
 			gradientElement.classList.add("gradient-disabled");
 		}
 	}
-}
-
-// Sakura effect functions
-export function getDefaultSakuraEnabled(): boolean {
-	return sakuraConfig?.enable ?? false;
-}
-
-export function getStoredSakuraEnabled(): boolean {
-	if (typeof localStorage === "undefined") {
-		return getDefaultSakuraEnabled();
-	}
-	const stored = localStorage.getItem("sakuraEnabled");
-	if (stored === null) {
-		return getDefaultSakuraEnabled();
-	}
-	return stored === "true";
-}
-
-export function setSakuraEnabled(enabled: boolean): void {
-	if (
-		typeof localStorage === "undefined" ||
-		typeof localStorage.setItem !== "function"
-	) {
-		return;
-	}
-	localStorage.setItem("sakuraEnabled", String(enabled));
-	document.documentElement.setAttribute("data-sakura-enabled", String(enabled));
-	// 实时切换樱花特效
-	window.dispatchEvent(
-		new CustomEvent("sakuraToggle", { detail: { enabled } }),
-	);
 }
 
 // Banner title functions

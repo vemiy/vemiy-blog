@@ -40,13 +40,10 @@ export const displaySettingsConfig: DisplaySettingsConfig =
 		// ── 壁纸 (Wallpaper) ──────────────────────────────────
 
 		// 壁纸模式切换开关
-		wallpaperModeSwitchable: true,
+		wallpaperModeSwitchable: false,
 
 		// 全屏壁纸布局切换开关（classic / hero）
 		fullscreenLayoutSwitchable: true,
-
-		// 水波纹动画开关
-		wavesSwitchable: true,
 
 		// 渐变过渡效果开关
 		gradientSwitchable: true,
@@ -65,8 +62,4 @@ export const displaySettingsConfig: DisplaySettingsConfig =
 			cardOpacity: true,
 		},
 
-		// ── 特效 (Effects) ────────────────────────────────────
-
-		// 樱花特效开关
-		sakuraSwitchable: true,
-	});
+		});

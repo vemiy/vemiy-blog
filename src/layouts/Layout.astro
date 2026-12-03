@@ -9,10 +9,8 @@ import FontSetup from "@components/features/FontSetup.astro";
 import GithubCardManager from "@components/features/GithubCardManager.astro";
 import MusicManager from "@components/features/MusicManager.astro";
 import MusicPlayerView from "@components/features/MusicPlayerView.astro";
-import SakuraEffect from "@components/features/SakuraEffect.astro";
 import UniverseEffect from "@components/features/UniverseEffect.astro";
 import ClickEffect from "@components/features/ClickEffect.astro";
-import WavesEffect from "@components/features/WavesEffect.astro";
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
 import BrowserChrome from "@/components/layout/BrowserChrome.astro";
 
@@ -460,14 +458,6 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
         }
       }
 
-      // 初始化水波纹动画状态 - 在 html 元素上设置属性，CSS 会立即生效
-      (function applyWavesEnabled() {
-        const wavesEnabled = localStorage.getItem("wavesEnabled");
-        if (wavesEnabled !== null) {
-          document.documentElement.setAttribute("data-waves-enabled", wavesEnabled);
-        }
-      })();
-
       // 初始化渐变过渡状态 - 在 html 元素上设置属性，CSS 会立即生效
       (function applyGradientEnabled() {
         const gradientEnabled = localStorage.getItem("gradientEnabled");
@@ -584,12 +574,6 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 
     <!-- 鼠标点击特效 -->
     {clickEffectConfig.enable && <ClickEffect />}
-
-    <!-- Sakura Effect -->
-    <SakuraEffect />
-
-    <!-- Water Waves Effect -->
-    <WavesEffect />
 
     <!-- Fancybox Manager -->
     <FancyboxManager />

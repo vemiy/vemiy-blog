@@ -18,9 +18,7 @@ export const navbarMode: NavbarMode = resolveNavbarMode(siteConfig.navbar);
 
 // 类型导出
 export type {
-	AdConfig,
 	AnalyticsConfig,
-	AnnouncementConfig,
 	BackgroundWallpaperConfig,
 	BooknavFaviconConfig,
 	BooknavGroup,
@@ -36,15 +34,10 @@ export type {
 	NavBarConfig,
 	PlantUMLConfig,
 	ProfileConfig,
-	SakuraConfig,
-	SidebarLayoutConfig,
 	SiteConfig,
 	SponsorConfig,
 	SponsorItem,
 	SponsorMethod,
-	WidgetComponentConfig,
-	WidgetComponentType,
-	WidgetSpecificConfig,
 } from "../types/config";
 export type {
 	BuiltinFontProvider,
@@ -53,7 +46,6 @@ export type {
 	FontSelectionConfig,
 } from "../types/fontConfig"; // 字体类型定义
 export { analyticsConfig } from "./analyticsConfig"; // 统计分析配置
-export { announcementConfig } from "./announcementConfig"; // 公告配置
 // 样式配置
 export { backgroundWallpaper } from "./backgroundWallpaper"; // 背景壁纸配置
 export { booknavConfig, booknavPageConfig } from "./booknavConfig"; // 书签导航配置
@@ -63,9 +55,8 @@ export { coverImageConfig } from "./coverImageConfig"; // 封面图配置
 export { displaySettingsConfig } from "./displaySettingsConfig"; // 显示设置面板开关配置
 export {
 	clickEffectConfig,
-	sakuraConfig,
 	universeEffectConfig,
-} from "./effectsConfig"; // 动画特效配置（樱花、星空粒子、点击特效）
+} from "./effectsConfig"; // 动画特效配置（星空粒子、点击特效）
 export { expressiveCodeConfig } from "./expressiveCodeConfig"; // 代码高亮配置
 export { fontConfig, fontsList } from "./fontConfig"; // 字体配置
 export {
@@ -82,11 +73,8 @@ export { licenseConfig } from "./licenseConfig"; // 许可证配置
 export { mermaidConfig } from "./mermaidConfig"; // Mermaid 图表配置
 export { musicPlayerConfig } from "./musicConfig"; // 音乐播放器配置
 export { navBarConfig, navBarSearchConfig } from "./navBarConfig"; // 导航栏配置与搜索配置
-export { live2dWidgetConfig, spineModelConfig } from "./pioConfig"; // 看板娘配置
 export { plantumlConfig } from "./plantumlConfig"; // PlantUML 图表配置
 export { profileConfig } from "./profileConfig"; // 用户资料配置
-// 布局配置
-export { sidebarLayoutConfig } from "./sidebarConfig"; // 侧边栏布局配置
 // 核心配置
 export { siteConfig } from "./siteConfig"; // 站点基础配置
 export { sponsorConfig } from "./sponsorConfig"; // 打赏配置

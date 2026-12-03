@@ -1,5 +1,4 @@
 export type { AnalyticsConfig } from "./analyticsConfig";
-export type { AnnouncementConfig } from "./announcementConfig";
 export type {
 	BackgroundWallpaperConfig,
 	FullscreenWallpaperLayout,
@@ -13,7 +12,6 @@ export type {
 export type { CommentConfig } from "./commentConfig";
 export type { CoverImageConfig } from "./coverImageConfig";
 export type { DisplaySettingsConfig } from "./displaySettingsConfig";
-export type { SakuraConfig } from "./effectsConfig";
 
 export type {
 	ExpressiveCodeConfig,
@@ -35,19 +33,8 @@ export type {
 	NavBarSearchConfig,
 	NavBarSearchMethod,
 } from "./navBarConfig";
-export type { Live2DWidgetConfig, SpineModelConfig } from "./pioConfig";
 export type { PlantUMLConfig } from "./plantumlConfig";
 export type { ProfileConfig } from "./profileConfig";
-export type {
-	AdConfig,
-	CalendarConfig,
-	MobileBottomComponentConfig,
-	SidebarLayoutConfig,
-	SiteInfoConfig,
-	WidgetComponentConfig,
-	WidgetComponentType,
-	WidgetSpecificConfig,
-} from "./sidebarConfig";
 export type {
 	Favicon,
 	LIGHT_DARK_MODE,
