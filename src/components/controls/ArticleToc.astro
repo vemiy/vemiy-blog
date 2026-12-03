@@ -1,420 +1,139 @@
 ---
-/**
- * 文章右侧常驻目录：标题层级树、当前段落高亮块与阅读进度。
- * 宽屏且精确指针设备下占据正文右侧一栏，窄屏隐藏。
- */
+import type { MarkdownHeading } from "astro";
+import "@/styles/toc.css";
+import { computeTocItems } from "@/utils/toc-shared";
+
+interface Props {
+	headings?: MarkdownHeading[];
+	encrypted?: boolean;
+}
+
+const { headings = [], encrypted = false } = Astro.props;
+
+// 加密文章由客户端生成目录
+const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
 ---
 
-<aside class="article-toc" id="article-toc" aria-label="目录" hidden>
-	<div class="article-toc__view">
-		<span class="article-toc__highlight" id="article-toc-highlight" aria-hidden="true"></span>
-
-		<header class="article-toc__toolbar">
-			<h2 class="article-toc__heading">目录</h2>
-			<button
-				class="article-toc__tool-btn"
-				type="button"
-				id="article-toc-toggle-all"
-				aria-pressed="false"
-				aria-label="展开全部"
-				data-tooltip="展开全部"
-			>
-				<svg class="article-toc__tool-icon is-collapse" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-				</svg>
-				<svg class="article-toc__tool-icon is-expand" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-				</svg>
-			</button>
-		</header>
-
-		<div class="article-toc__progress" aria-hidden="true">
-			<span class="article-toc__progress-fill" id="article-toc-progress"></span>
+<aside class="article-toc" id="article-toc" aria-label="目录" hidden={items.length === 0}>
+	<h2 class="article-toc__heading">目录</h2>
+	<div class="toc-scroll-container custom-scrollbar">
+		<div class="toc-content" id="sidebar-toc-content">
+			{items.map((item) => (
+				<a
+					href={item.href}
+					class={`toc-item toc-level-${item.depthLevel}`}
+					data-heading-id={item.headingId}
+					aria-label={item.text}
+					title={item.text}
+				>
+					<div class={`toc-badge ${item.badgeKind === "index" ? "toc-badge-index" : ""}`}>
+						{item.badgeKind === "index" ? (
+							item.badgeIndex
+						) : item.badgeKind === "dot" ? (
+							<span class="toc-badge-dot"></span>
+						) : (
+							<span class="toc-badge-dot toc-badge-dot-sm"></span>
+						)}
+					</div>
+					<div class={`toc-label ${item.labelPrimary ? "toc-label-primary" : "toc-label-secondary"}`}>
+						{item.text}
+					</div>
+				</a>
+			))}
+			<div id="sidebar-active-indicator" class="toc-active-indicator" style="opacity: 0;"></div>
 		</div>
-
-		<nav class="article-toc__tree" id="article-toc-tree">
-			<ul class="article-toc__list" id="article-toc-list"></ul>
-		</nav>
 	</div>
 </aside>
 
-<script is:inline>
-	(function () {
-		var MAX_LEVEL = 3;
+<style>
+	.article-toc {
+		display: none;
+	}
 
-		/** 每次按当前 DOM 取节点 */
-		var el = function (id) {
-			return document.getElementById(id);
-		};
-
-		var entries = [];
-		var activeIndex = -1;
-		var observer = null;
-
-		var contentContainer = function () {
-			return (
-				document.querySelector(".custom-md") ||
-				document.querySelector(".prose") ||
-				document.querySelector(".markdown-content")
-			);
-		};
-
-		/** 提取标题：跳过空文本与正文以外的标题 */
-		var collectHeadings = function () {
-			var container = contentContainer();
-			if (!container) return [];
-			var nodes = container.querySelectorAll("h1, h2, h3, h4, h5, h6");
-			var result = [];
-			for (var i = 0; i < nodes.length; i++) {
-				var node = nodes[i];
-				if (!node.id) continue;
-				var text = (node.textContent || "").replace(/#+\s*$/, "").trim();
-				if (!text) continue;
-				result.push({
-					id: node.id,
-					text: text,
-					depth: Number.parseInt(node.tagName.charAt(1), 10),
-					element: node,
-				});
-			}
-			return result;
-		};
-
-		/** 以最浅标题为根，超过 MAX_LEVEL 的层级并入最深层 */
-		var buildTree = function (headings) {
-			if (!headings.length) return [];
-			var minDepth = 10;
-			for (var i = 0; i < headings.length; i++) {
-				if (headings[i].depth < minDepth) minDepth = headings[i].depth;
-			}
-
-			var roots = [];
-			var stack = [];
-			for (var j = 0; j < headings.length; j++) {
-				var heading = headings[j];
-				if (heading.depth >= minDepth + MAX_LEVEL) continue;
-				var level = heading.depth - minDepth;
-				var item = { data: heading, level: level, children: [] };
-				while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-				if (stack.length) stack[stack.length - 1].children.push(item);
-				else roots.push(item);
-				stack.push(item);
-			}
-			return roots;
-		};
-
-		var renderList = function (items) {
-			var ul = document.createElement("ul");
-			ul.className = "article-toc__list";
-			for (var i = 0; i < items.length; i++) {
-				var item = items[i];
-				var li = document.createElement("li");
-				li.className = "article-toc__item";
-
-				var row = document.createElement("div");
-				row.className = "article-toc__row";
-				row.setAttribute("data-toc-level", String(item.level));
-				if (item.level === 0) row.classList.add("article-toc__row--root");
-				if (item.children.length) row.classList.add("has-children");
-
-				if (item.children.length) {
-					var toggle = document.createElement("button");
-					toggle.type = "button";
-					toggle.className = "article-toc__toggle";
-					toggle.setAttribute("aria-expanded", "true");
-					toggle.setAttribute("aria-label", "折叠子目录");
-					row.appendChild(toggle);
-				}
-
-				var link = document.createElement("a");
-				link.className = "article-toc__link";
-				link.href = "#" + item.data.id;
-				link.setAttribute("data-heading-id", item.data.id);
-
-				var dot = document.createElement("span");
-				dot.className = "article-toc__dot";
-				link.appendChild(dot);
-
-				var text = document.createElement("span");
-				text.className = "article-toc__text";
-				text.textContent = item.data.text;
-				link.appendChild(text);
-
-				row.appendChild(link);
-				li.appendChild(row);
-
-				if (item.children.length) {
-					var childWrap = document.createElement("div");
-					childWrap.className = "article-toc__children";
-					childWrap.appendChild(renderList(item.children));
-					li.appendChild(childWrap);
-				}
-
-				ul.appendChild(li);
-			}
-			return ul;
-		};
-
-		var clearHighlight = function () {
-			var highlight = el("article-toc-highlight");
-			if (highlight) highlight.style.opacity = "0";
-		};
-
-		/** 高亮块位置取自当前条目的行元素 */
-		var moveHighlight = function (link) {
-			var highlight = el("article-toc-highlight");
-			var panel = el("article-toc");
-			if (!highlight || !panel) return;
-			var row = link.closest(".article-toc__row");
-			if (!row) return;
-			var viewRect = panel.getBoundingClientRect();
-			var rowRect = row.getBoundingClientRect();
-			highlight.style.width = rowRect.width + "px";
-			highlight.style.height = rowRect.height + "px";
-			highlight.style.transform =
-				"translate(" + (rowRect.left - viewRect.left) + "px," + (rowRect.top - viewRect.top) + "px)";
-			highlight.style.opacity = "1";
-		};
-
-		var setActive = function (index) {
-			if (index === activeIndex) {
-				if (index >= 0 && entries[index]) moveHighlight(entries[index].link);
-				return;
-			}
-			activeIndex = index;
-			for (var i = 0; i < entries.length; i++) {
-				entries[i].link.parentElement.classList.toggle("is-active", i === index);
-				entries[i].dot.classList.toggle("is-under-plane", i === index);
-			}
-			if (index < 0) {
-				clearHighlight();
-				return;
-			}
-			var entry = entries[index];
-			moveHighlight(entry.link);
-			scrollIntoTree(entry.link);
-		};
-
-		/** 当前条目超出目录可视范围时居中滚动 */
-		var scrollIntoTree = function (link) {
-			var tree = document.getElementById("article-toc-tree");
-			if (!tree) return;
-			var treeRect = tree.getBoundingClientRect();
-			var rowRect = link.getBoundingClientRect();
-			if (rowRect.top >= treeRect.top && rowRect.bottom <= treeRect.bottom) return;
-			tree.scrollTo({
-				top: tree.scrollTop + (rowRect.top - treeRect.top) - tree.clientHeight / 2 + rowRect.height / 2,
-				behavior: "smooth",
-			});
-		};
-
-		var updateProgress = function () {
-			var progressFill = el("article-toc-progress");
-			if (!progressFill) return;
-			var container = contentContainer();
-			if (!container) {
-				progressFill.style.transform = "scaleX(0)";
-				return;
-			}
-			var rect = container.getBoundingClientRect();
-			var total = rect.height - window.innerHeight + 160;
-			var passed = -rect.top + 160;
-			var ratio = total <= 0 ? 1 : passed / total;
-			ratio = Math.min(1, Math.max(0, ratio));
-			progressFill.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
-		};
-
-		/** 取最后一个已越过顶部的标题作为当前段落 */
-		var syncActive = function () {
-			var current = -1;
-			for (var i = 0; i < entries.length; i++) {
-				var top = entries[i].heading.getBoundingClientRect().top;
-				if (top - 120 <= 0) current = i;
-				else break;
-			}
-			setActive(current);
-			updateProgress();
-		};
-
-		var bindToggle = function (row) {
-			var toggle = row.querySelector(".article-toc__toggle");
-			if (!toggle) return;
-			toggle.addEventListener("click", function (event) {
-				event.preventDefault();
-				var expanded = toggle.getAttribute("aria-expanded") === "true";
-				toggle.setAttribute("aria-expanded", expanded ? "false" : "true");
-				row.classList.toggle("is-collapsed", expanded);
-				if (activeIndex >= 0) moveHighlight(entries[activeIndex].link);
-			});
-		};
-
-		var bindToggleAll = function () {
-			var toggleAllBtn = el("article-toc-toggle-all");
-			var list = el("article-toc-list");
-			if (!toggleAllBtn || !list) return;
-			toggleAllBtn.addEventListener("click", function () {
-				var expandAll = toggleAllBtn.getAttribute("aria-pressed") !== "true";
-				toggleAllBtn.setAttribute("aria-pressed", expandAll ? "true" : "false");
-				toggleAllBtn.setAttribute("aria-label", expandAll ? "折叠全部" : "展开全部");
-				toggleAllBtn.setAttribute("data-tooltip", expandAll ? "折叠全部" : "展开全部");
-				var rows = list.querySelectorAll(".article-toc__row.has-children");
-				for (var i = 0; i < rows.length; i++) {
-					rows[i].classList.toggle("is-collapsed", !expandAll);
-					var btn = rows[i].querySelector(".article-toc__toggle");
-					if (btn) btn.setAttribute("aria-expanded", expandAll ? "true" : "false");
-				}
-				if (activeIndex >= 0) moveHighlight(entries[activeIndex].link);
-			});
-		};
-
-		var bindLinks = function () {
-			var list = el("article-toc-list");
-			if (!list) return;
-			list.addEventListener("click", function (event) {
-				var link = event.target.closest ? event.target.closest(".article-toc__link") : null;
-				if (!link) return;
-				event.preventDefault();
-				var id = decodeURIComponent((link.getAttribute("href") || "").replace(/^#/, ""));
-				var target = document.getElementById(id);
-				if (!target) return;
-				var top = target.getBoundingClientRect().top + window.pageYOffset - 90;
-				window.scrollTo({ top: top, behavior: "smooth" });
-			});
-		};
-
-		var teardown = function () {
-			if (observer) {
-				observer.disconnect();
-				observer = null;
-			}
-		};
-
-		var build = function () {
-			teardown();
-			entries = [];
-			activeIndex = -1;
-
-			var panel = el("article-toc");
-			var list = el("article-toc-list");
-			if (!panel || !list) return;
-
-			list.textContent = "";
-			clearHighlight();
-
-			var headings = collectHeadings();
-			var tree = [];
-			try {
-				tree = buildTree(headings);
-			} catch (error) {
-				tree = [];
-			}
-			if (!tree.length) {
-				panel.hidden = true;
-				document.documentElement.removeAttribute("data-toc");
-				return;
-			}
-
-			try {
-				list.appendChild(renderList(tree));
-			} catch (error) {
-				panel.hidden = true;
-				document.documentElement.removeAttribute("data-toc");
-				return;
-			}
-			panel.hidden = false;
-			document.documentElement.setAttribute("data-toc", "on");
-
-			var links = list.querySelectorAll(".article-toc__link");
-			for (var i = 0; i < links.length; i++) {
-				var link = links[i];
-				var id = link.getAttribute("data-heading-id");
-				var heading = null;
-				for (var j = 0; j < headings.length; j++) {
-					if (headings[j].id === id) {
-						heading = headings[j].element;
-						break;
-					}
-				}
-				if (!heading) continue;
-				entries.push({
-					link: link,
-					heading: heading,
-					dot: link.querySelector(".article-toc__dot"),
-				});
-			}
-
-			var rows = list.querySelectorAll(".article-toc__row");
-			for (var k = 0; k < rows.length; k++) bindToggle(rows[k]);
-
-			bindToggleAll();
-			bindLinks();
-
-			observer = new IntersectionObserver(function () {
-				syncActive();
-			}, { rootMargin: "0px", threshold: 0 });
-			for (var m = 0; m < entries.length; m++) observer.observe(entries[m].heading);
-
-			syncActive();
-		};
-
-		var scheduleBuild = function () {
-			window.requestAnimationFrame(function () {
-				window.requestAnimationFrame(build);
-			});
-		};
-
-		var pageView = function () {
-			closeAllCollapseState();
-			scheduleBuild();
-		};
-
-		var closeAllCollapseState = function () {
-			var toggleAllBtn = el("article-toc-toggle-all");
-			if (!toggleAllBtn) return;
-			toggleAllBtn.setAttribute("aria-pressed", "false");
-			toggleAllBtn.setAttribute("aria-label", "展开全部");
-			toggleAllBtn.setAttribute("data-tooltip", "展开全部");
-		};
-
-		// 监听器只随文档注册一次；重建时重新解析当前 DOM
-		if (!window.__articleTocBound) {
-			window.__articleTocBound = true;
-
-			window.addEventListener("scroll", function () {
-				if (window.__articleTocScroll) window.__articleTocScroll();
-			}, { passive: true });
-
-			window.addEventListener("resize", function () {
-				if (window.__articleTocResize) window.__articleTocResize();
-			});
-
-			document.addEventListener("swup:page:view", function () {
-				if (window.__articleTocRefresh) window.__articleTocRefresh();
-			});
-			document.addEventListener("swup:content:replace", function () {
-				if (window.__articleTocRefresh) window.__articleTocRefresh();
-			});
-			document.addEventListener("password:decrypted", function () {
-				if (window.__articleTocRefresh) window.__articleTocRefresh();
-			});
+	@media (min-width: 90rem) and (hover: hover) and (pointer: fine) {
+		.article-toc {
+			position: sticky;
+			top: 6rem;
+			z-index: 30;
+			display: flex;
+			flex-direction: column;
+			grid-column: 2;
+			width: var(--toc-width, 18rem);
+			max-height: min(40rem, calc(100dvh - 10rem));
+			min-height: 0;
 		}
 
-		window.__articleTocRefresh = pageView;
-		window.__articleTocScroll = function () {
-			var panel = el("article-toc");
-			if (!panel || panel.hidden) return;
-			syncActive();
-		};
-		window.__articleTocResize = function () {
-			var panel = el("article-toc");
-			if (!panel || panel.hidden) return;
-			if (activeIndex >= 0) moveHighlight(entries[activeIndex].link);
-			updateProgress();
-		};
+		.article-toc[hidden] {
+			visibility: hidden;
+		}
+	}
 
-		scheduleBuild();
+	.article-toc__heading {
+		flex: 0 0 auto;
+		margin: 0 0 0.35rem;
+		padding: 0;
+		font-size: 1.05rem;
+		font-weight: 600;
+		line-height: 1.5;
+		color: var(--deep-text);
+	}
+
+	:root.dark .article-toc__heading {
+		color: rgb(255 255 255 / 92%);
+	}
+
+	.article-toc .toc-scroll-container {
+		max-height: calc(100dvh - 14rem);
+		padding-right: 0.125rem;
+	}
+</style>
+
+<script>
+	import { TOCManager } from "@/utils/toc-utils";
+
+	if (typeof window.SidebarTOC === "undefined") {
+		window.SidebarTOC = { manager: null };
+	}
+
+	function initSidebarTOC() {
+		const tocContent = document.getElementById("sidebar-toc-content");
+		if (!tocContent) return;
+
+		try {
+			if (window.SidebarTOC.manager) {
+				window.SidebarTOC.manager.cleanup();
+			}
+
+			window.SidebarTOC.manager = new TOCManager({
+				contentId: "sidebar-toc-content",
+				indicatorId: "sidebar-active-indicator",
+				maxLevel: 3,
+				scrollOffset: 80,
+			});
+
+			window.SidebarTOC.manager.attach();
+		} catch (error) {
+			console.error("Failed to load TOCManager for SidebarTOC:", error);
+		}
+	}
+
+	if (!window.__sidebarTOCInit) {
+		window.__sidebarTOCInit = true;
+
 		if (document.readyState === "loading") {
-			document.addEventListener("DOMContentLoaded", scheduleBuild, { once: true });
+			document.addEventListener("DOMContentLoaded", initSidebarTOC);
+		} else {
+			initSidebarTOC();
 		}
-	})();
+
+		document.addEventListener("swup:contentReplaced", () => {
+			setTimeout(initSidebarTOC, 100);
+		});
+		document.addEventListener("astro:page-load", () => {
+			setTimeout(initSidebarTOC, 100);
+		});
+		window.addEventListener("popstate", () => {
+			setTimeout(initSidebarTOC, 200);
+		});
+	}
 </script>
