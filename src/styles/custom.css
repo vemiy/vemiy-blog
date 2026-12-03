@@ -45,9 +45,7 @@ html.dark {
 }
 
 /* 运行时长与访客数字：等宽数字 */
-#site-runtime .stand,
-#site-runtime #vercount_value_site_uv,
-#site-runtime #vercount_value_site_pv {
+#site-runtime .stand {
 	color: inherit;
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
@@ -56,11 +54,6 @@ html.dark {
 /* 时长数字紧贴单位，访客数字与文字之间保留间距 */
 #site-runtime .stand {
 	margin: 0;
-}
-
-#site-runtime #vercount_value_site_uv,
-#site-runtime #vercount_value_site_pv {
-	margin: 0 2px;
 }
 
 /* 逐位数字基线对齐，相邻位之间不留额外间隙 */

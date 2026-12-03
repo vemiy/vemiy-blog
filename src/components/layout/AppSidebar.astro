@@ -154,10 +154,6 @@ const quick = [
 						<span class="app-side__stats-time">
 							<span class="stand" id="rt-d">0</span>天<span class="stand" id="rt-h1">0</span><span class="stand" id="rt-h2">0</span>时<span class="stand" id="rt-m1">0</span><span class="stand" id="rt-m2">0</span>分<span class="stand" id="rt-s1">0</span><span class="stand" id="rt-s2">0</span>秒
 						</span>
-						<div class="app-side__stats-row">
-							<span class="app-side__stats-item">访客 <b id="vercount_value_site_uv">0</b></span>
-							<span class="app-side__stats-item">访问 <b id="vercount_value_site_pv">0</b></span>
-						</div>
 					</div>
 				)
 			}
@@ -344,27 +340,3 @@ const quick = [
 	})();
 </script>
 
-<!-- 访客数/访问量统计：Vercount，与全站计数器共用同一数据源 -->
-<script is:inline>
-	(function () {
-		function load() {
-			var old = document.getElementById("vercount-script");
-			if (old && old.parentNode) old.parentNode.removeChild(old);
-			var script = document.createElement("script");
-			script.id = "vercount-script";
-			script.async = true;
-			script.src = "https://events.vercount.one/js";
-			document.body.appendChild(script);
-		}
-		if (!window.__vercountBooted) {
-			window.__vercountBooted = true;
-			load();
-		}
-		var lastPath = window.location.pathname;
-		document.addEventListener("swup:page:view", function () {
-			if (window.location.pathname === lastPath) return;
-			lastPath = window.location.pathname;
-			load();
-		});
-	})();
-</script>

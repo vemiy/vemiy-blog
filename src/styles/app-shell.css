@@ -555,18 +555,6 @@
 	margin-left: 0.15rem;
 }
 
-.app-side__stats-row {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	margin-top: 0.1rem;
-}
-
-.app-side__stats-item b {
-	font-weight: 600;
-	color: inherit;
-}
-
 .app-side__stats-sep {
 	opacity: 0.45;
 }
