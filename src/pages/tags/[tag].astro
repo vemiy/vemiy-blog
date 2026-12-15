@@ -59,12 +59,12 @@ const sorted = posts
           class="app-index-item"
           aria-label={post.data.title}
         >
-          <span class="tag-post-date">
+          <span class="index-item-date">
             {formatDateToYYYYMMDD(post.data.published)}
           </span>
-          <span class="tag-post-title">{post.data.title}</span>
+          <span class="index-item-title">{post.data.title}</span>
           {post.data.category && (
-            <span class="tag-post-cat">{post.data.category}</span>
+            <span class="index-item-cat">{post.data.category}</span>
           )}
         </a>
       ))
@@ -92,33 +92,5 @@ const sorted = posts
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-  }
-  .tag-post-date {
-    flex-shrink: 0;
-    width: 5.5rem;
-    font-size: 0.78rem;
-    color: var(--content-meta);
-    font-variant-numeric: tabular-nums;
-  }
-  .tag-post-title {
-    flex: 1;
-    min-width: 0;
-    font-weight: 600;
-    color: var(--deep-text);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    transition: color 0.18s ease;
-  }
-  .app-index-item:hover .tag-post-title {
-    color: var(--primary);
-  }
-  .tag-post-cat {
-    flex-shrink: 0;
-    padding: 0.1rem 0.4rem;
-    border: 1px solid var(--line-divider);
-    border-radius: var(--app-radius-card);
-    font-size: 0.72rem;
-    color: var(--content-meta);
   }
 </style>

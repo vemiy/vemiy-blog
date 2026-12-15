@@ -56,8 +56,8 @@ const topTags = [...tags].sort((a, b) => b.count - a.count).slice(0, 10);
                             class="app-index-item top10-item"
                         >
                             <span class="top10-rank">{i + 1}</span>
-                            <span class="top10-name">#{t.name.trim()}</span>
-                            <span class="top10-count">{t.count} {i18n(I18nKey.postsCount)}</span>
+                            <span class="index-item-title">#{t.name.trim()}</span>
+                            <span class="index-item-meta">{t.count} {i18n(I18nKey.postsCount)}</span>
                         </a>
                     ))}
                 </div>
@@ -82,24 +82,6 @@ const topTags = [...tags].sort((a, b) => b.count - a.count).slice(0, 10);
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--primary);
-  }
-  .top10-name {
-    flex: 1;
-    min-width: 0;
-    font-weight: 600;
-    color: var(--deep-text);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    transition: color 0.18s ease;
-  }
-  .app-index-item:hover .top10-name {
-    color: var(--primary);
-  }
-  .top10-count {
-    flex-shrink: 0;
-    font-size: 0.75rem;
-    color: var(--content-meta);
   }
 </style>
 

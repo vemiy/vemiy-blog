@@ -243,29 +243,8 @@ html {
 	color: var(--content-meta);
 }
 
-/* 通用入口卡片：分类 / 标签 / 系列等列表页共用 */
-.app-entry {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	padding: 0.9rem 1rem;
-	border: 1px solid var(--line-divider);
-	background: transparent;
-	transition:
-		background 0.18s ease,
-		border-color 0.18s ease;
-}
-
-.app-entry {
-	border-radius: var(--app-radius-card);
-}
-
-.app-entry:hover {
-	border-color: var(--primary);
-	background: color-mix(in srgb, var(--primary) 8%, transparent);
-}
-
-/* 索引条目：分类、标签、归档三页共用 */
+/* 通用入口卡片与索引条目：分类、标签、归档等列表页共用 */
+.app-entry,
 .app-index-item {
 	display: flex;
 	align-items: center;
@@ -280,9 +259,50 @@ html {
 		color 0.18s ease;
 }
 
+.app-entry:hover,
 .app-index-item:hover {
 	border-color: var(--primary);
 	background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+/* 条目内日期、标题与分类徽章 */
+.index-item-date {
+	flex-shrink: 0;
+	width: 5.5rem;
+	font-size: 0.78rem;
+	color: var(--content-meta);
+	font-variant-numeric: tabular-nums;
+}
+
+.index-item-title {
+	flex: 1;
+	min-width: 0;
+	font-weight: 600;
+	color: var(--deep-text);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	transition: color 0.18s ease;
+}
+
+.app-entry:hover .index-item-title,
+.app-index-item:hover .index-item-title {
+	color: var(--primary);
+}
+
+.index-item-meta {
+	flex-shrink: 0;
+	font-size: 0.75rem;
+	color: var(--content-meta);
+}
+
+.index-item-cat {
+	flex-shrink: 0;
+	padding: 0.1rem 0.4rem;
+	border: 1px solid var(--line-divider);
+	border-radius: var(--app-radius-card);
+	font-size: 0.72rem;
+	color: var(--content-meta);
 }
 
 /* 标签页胶囊套用同一条目语言 */
