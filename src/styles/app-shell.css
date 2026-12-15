@@ -1,3 +1,8 @@
+/* 滚动条槽位始终预留，跨页内容宽度一致 */
+html {
+	scrollbar-gutter: stable;
+}
+
 /* 应用外壳布局 */
 
 /* 卡片外形令牌 */
@@ -251,9 +256,47 @@
 		border-color 0.18s ease;
 }
 
+.app-entry {
+	border-radius: var(--app-radius-card);
+}
+
 .app-entry:hover {
 	border-color: var(--primary);
-	background: var(--card-bg);
+	background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+/* 索引条目：分类、标签、归档三页共用 */
+.app-index-item {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.9rem 1rem;
+	border: 1px solid var(--line-divider);
+	border-radius: var(--app-radius-card);
+	background: transparent;
+	transition:
+		background 0.18s ease,
+		border-color 0.18s ease,
+		color 0.18s ease;
+}
+
+.app-index-item:hover {
+	border-color: var(--primary);
+	background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+/* 标签页胶囊套用同一条目语言 */
+.tag-item.app-index-item {
+	padding: 0.4rem 0.7rem;
+	border-radius: var(--app-radius-card);
+	background: transparent;
+	color: inherit;
+}
+
+.tag-item.app-index-item:hover {
+	border-color: var(--primary);
+	background: color-mix(in srgb, var(--primary) 8%, transparent);
+	color: var(--primary);
 }
 
 .app-entry__icon {
@@ -797,6 +840,18 @@
 /* 浮动按钮 */
 .floating-btn.card-base {
 	box-shadow: none;
+}
+
+/* 大块内容容器：去底色，靠留白分隔 */
+.card-base.app-flat-panel {
+	background: transparent;
+	border: 0;
+}
+
+/* 提示与导航卡：透明底，保留发丝线 */
+.card-base.app-flat-card,
+.btn-card.app-flat-card {
+	background: transparent;
 }
 
 /* 许可证与搜索面板圆角 */

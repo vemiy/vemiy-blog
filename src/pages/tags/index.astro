@@ -11,7 +11,6 @@ const tags = await getTagList();
 
 // Top 10 标签排行
 const topTags = [...tags].sort((a, b) => b.count - a.count).slice(0, 10);
-const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
 ---
 
 <MainGridLayout title={i18n(I18nKey.tags)} description={i18n(I18nKey.allTags)}>
@@ -22,13 +21,12 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
 
     {
         tags.length > 0 ? (
-            <AppPanel class="app-card">
+            <AppPanel>
                 <div class="flex flex-wrap gap-2.5">
                     {tags.map((t) => (
                         <a
                             href={getTagUrl(t.name)}
-                            class="tag-item group inline-flex items-center gap-1.5
-                                   text-sm font-medium px-3 py-1.5 transition-all duration-200"
+                            class="tag-item app-index-item inline-flex items-center gap-1.5 text-sm font-medium"
                         >
                             <span>{t.name.trim()}</span>
                             <span class="tag-count-badge text-xs font-bold px-1.5 min-w-[1.5rem] text-center">
@@ -39,7 +37,7 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
                 </div>
             </AppPanel>
         ) : (
-            <AppPanel class="app-card">
+            <AppPanel>
                 <div class="app-empty">
                     <Icon name="material-symbols:tag-rounded" class="text-4xl" />
                     <p>{i18n(I18nKey.noData)}</p>
@@ -51,31 +49,15 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
     {
         topTags.length > 0 && (
             <AppPanel title="Top 10">
-                <div class="flex flex-col gap-3">
+                <div class="top10-list">
                     {topTags.map((t, i) => (
                         <a
                             href={getTagUrl(t.name)}
-                            class="flex items-center gap-3 group hover:bg-(--btn-card-bg-hover) rounded-lg px-3 py-2 -mx-3 transition-colors"
+                            class="app-index-item top10-item"
                         >
-                            <span class="text-sm font-bold text-(--primary) w-5 text-right shrink-0">
-                                {i + 1}
-                            </span>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="text-sm font-medium text-50 truncate group-hover:text-(--primary) transition-colors">
-                                        #{t.name.trim()}
-                                    </span>
-                                    <span class="text-xs text-(--primary) ml-2 shrink-0">
-                                        {t.count} {i18n(I18nKey.postsCount)}
-                                    </span>
-                                </div>
-                                <div class="h-2 rounded-full bg-(--primary)/10 overflow-hidden">
-                                    <div
-                                        class="h-full rounded-full bg-(--primary)/45 transition-all duration-500"
-                                        style={`width: ${(t.count / topMaxCount) * 100}%`}
-                                    />
-                                </div>
-                            </div>
+                            <span class="top10-rank">{i + 1}</span>
+                            <span class="top10-name">#{t.name.trim()}</span>
+                            <span class="top10-count">{t.count} {i18n(I18nKey.postsCount)}</span>
                         </a>
                     ))}
                 </div>
@@ -83,3 +65,41 @@ const topMaxCount = topTags.length > 0 ? topTags[0].count : 1;
         )
     }
 </MainGridLayout>
+
+<style>
+  .top10-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .top10-item {
+    gap: 0.75rem;
+  }
+  .top10-rank {
+    flex-shrink: 0;
+    width: 1.25rem;
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .top10-name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    color: var(--deep-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+  .app-index-item:hover .top10-name {
+    color: var(--primary);
+  }
+  .top10-count {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--content-meta);
+  }
+</style>
+

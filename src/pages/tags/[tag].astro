@@ -1,0 +1,124 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import AppPanel from "@/components/layout/AppPanel.astro";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { formatDateToYYYYMMDD } from "@/utils/date-utils";
+import { getPostUrlBySlug, url } from "@/utils/url-utils";
+
+interface Props {
+	tag: string;
+	posts: CollectionEntry<"posts">[];
+}
+
+export async function getStaticPaths() {
+	const posts = await getCollection("posts", ({ data }) => {
+		return import.meta.env.PROD ? data.draft !== true : true;
+	});
+	const map = new Map<string, typeof posts>();
+	for (const post of posts) {
+		for (const tag of post.data.tags || []) {
+			if (!map.has(tag)) map.set(tag, []);
+			map.get(tag)?.push(post);
+		}
+	}
+	return Array.from(map.entries()).map(([tag, list]) => ({
+		params: { tag },
+		props: { tag, posts: list },
+	}));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props as Props;
+const sorted = posts
+	.slice()
+	.sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+---
+
+<MainGridLayout
+  title={`#${tag} - ${i18n(I18nKey.tags)}`}
+  description={`${i18n(I18nKey.tags)} · #${tag}`}
+>
+  <nav class="tag-crumb" aria-label="面包屑">
+    <a href={url("/tags/")}>{i18n(I18nKey.tags)}</a>
+    <span aria-hidden="true">/</span>
+    <span>#{tag}</span>
+  </nav>
+
+  <AppPanel
+    title={`#${tag}`}
+    desc={`${sorted.length} ${i18n(I18nKey.postsCount)}`}
+  />
+
+  <div class="tag-post-list">
+    {
+      sorted.map((post) => (
+        <a
+          href={getPostUrlBySlug(post.id)}
+          class="app-index-item"
+          aria-label={post.data.title}
+        >
+          <span class="tag-post-date">
+            {formatDateToYYYYMMDD(post.data.published)}
+          </span>
+          <span class="tag-post-title">{post.data.title}</span>
+          {post.data.category && (
+            <span class="tag-post-cat">{post.data.category}</span>
+          )}
+        </a>
+      ))
+    }
+  </div>
+</MainGridLayout>
+
+<style>
+  .tag-crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.8rem;
+    color: var(--content-meta);
+  }
+  .tag-crumb a {
+    color: var(--content-meta);
+    transition: color 0.18s ease;
+  }
+  .tag-crumb a:hover {
+    color: var(--primary);
+  }
+  .tag-post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .tag-post-date {
+    flex-shrink: 0;
+    width: 5.5rem;
+    font-size: 0.78rem;
+    color: var(--content-meta);
+    font-variant-numeric: tabular-nums;
+  }
+  .tag-post-title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    color: var(--deep-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+  .app-index-item:hover .tag-post-title {
+    color: var(--primary);
+  }
+  .tag-post-cat {
+    flex-shrink: 0;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--line-divider);
+    border-radius: var(--app-radius-card);
+    font-size: 0.72rem;
+    color: var(--content-meta);
+  }
+</style>

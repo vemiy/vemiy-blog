@@ -437,8 +437,8 @@ const seriesData = await getSeriesPosts(entry);
           {/* 打赏按钮 & 分享按钮 */}
           {
             showPostActionCard && (
-              <div class="mb-6 rounded-xl">
-                <div class="p-6 bg-(--license-block-bg) rounded-xl">
+              <div class="mb-6">
+                <div class="card-base app-flat-card p-6">
                   <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-3 flex-1">
                       <div class="h-12 w-12 rounded-lg bg-(--primary) flex items-center justify-center text-white dark:text-black/70 shrink-0">
@@ -513,7 +513,7 @@ const seriesData = await getSeriesPosts(entry);
                 sourceLink={entry.data.sourceLink}
                 licenseName={entry.data.licenseName}
                 licenseUrl={entry.data.licenseUrl}
-                class="mb-6 rounded-xl license-container"
+                class="mb-6 license-container"
               />
             )
           }
@@ -527,8 +527,8 @@ const seriesData = await getSeriesPosts(entry);
           {/* 打赏按钮 & 分享按钮 */}
           {
             showPostActionCard && (
-              <div class="mb-6 rounded-xl">
-                <div class="p-6 bg-(--license-block-bg) rounded-xl">
+              <div class="mb-6">
+                <div class="card-base app-flat-card p-6">
                   <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-3 flex-1">
                       <div class="h-12 w-12 rounded-lg bg-(--primary) flex items-center justify-center text-white dark:text-black/70 shrink-0">
@@ -603,7 +603,7 @@ const seriesData = await getSeriesPosts(entry);
                 sourceLink={entry.data.sourceLink}
                 licenseName={entry.data.licenseName}
                 licenseUrl={entry.data.licenseUrl}
-                class="mb-6 rounded-xl license-container"
+                class="mb-6 license-container"
               />
             )
           }
@@ -623,7 +623,7 @@ const seriesData = await getSeriesPosts(entry);
       return (
         <div 
           id="outdated-card" 
-          class="card-base p-6 mb-4 hidden" 
+          class="card-base app-flat-card p-6 mb-4 hidden" 
           data-date={lastModified.toISOString()} 
           data-threshold={outdatedThreshold}
         >
@@ -690,7 +690,7 @@ const seriesData = await getSeriesPosts(entry);
       href={entry.data.nextSlug ? getPostUrlBySlug(entry.data.nextSlug) : url("/")}
       class="w-full font-bold overflow-hidden active:scale-95"
     >
-      <div class="btn-card rounded-2xl w-full h-15 max-w-full px-4 flex items-center justify-start! gap-4">
+      <div class="btn-card app-flat-card rounded w-full h-15 max-w-full px-4 flex items-center justify-start! gap-4">
         <Icon
           name="material-symbols:chevron-left-rounded"
           class="text-[2rem] text-(--primary)"
@@ -705,7 +705,7 @@ const seriesData = await getSeriesPosts(entry);
       href={entry.data.prevSlug ? getPostUrlBySlug(entry.data.prevSlug) : url("/")}
       class="w-full font-bold overflow-hidden active:scale-95"
     >
-      <div class="btn-card rounded-2xl w-full h-15 max-w-full px-4 flex items-center justify-end! gap-4">
+      <div class="btn-card app-flat-card rounded w-full h-15 max-w-full px-4 flex items-center justify-end! gap-4">
         <div class="overflow-hidden transition text-ellipsis whitespace-nowrap max-w-[calc(100%-3rem)] text-black/75 dark:text-white/75">
           {entry.data.prevTitle || i18n(I18nKey.home)}
         </div>
