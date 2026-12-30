@@ -14,10 +14,10 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
 
   <div class="vemiy-tool vemiy-ipcheck" id="vemiyIpCheck">
     <div class="vemiy-tool-head vemiy-ipcheck-head">
-      <button class="vemiy-tool-btn vemiy-ipcheck-start" id="vemiyIpStart" type="button">开始检测</button>
+      <button class="vemiy-tool-btn vemiy-tool-btn-primary vemiy-ipcheck-start" id="vemiyIpStart" type="button">开始检测</button>
       <div class="vemiy-tool-sub vemiy-ipcheck-status" id="vemiyIpStatus">点击开始检测当前出口 IP</div>
     </div>
-    <div class="vemiy-ipcheck-scorecard">
+    <div class="vemiy-tool-panel vemiy-ipcheck-scorecard">
       <div class="vemiy-ipcheck-score-main">
         <div class="vemiy-ipcheck-score-num" id="vemiyIpScoreNum">--</div>
         <div class="vemiy-ipcheck-score-meta">
@@ -59,6 +59,7 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
 
     <div class="vemiy-tool-foot">数据来自 ipwho.is、ipinfo.io、Cloudflare 与 Cloudflare DNS，请求会携带你的出口 IP</div>
   </div>
+  <script is:inline src="/js/tools/tools-common.js"></script>
   <script is:inline src="/js/tools/ip-pure.js"></script>
 </MainGridLayout>
 
@@ -69,12 +70,6 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
   }
   .vemiy-ipcheck-start {
     flex-shrink: 0;
-    border-color: var(--primary);
-    background: transparent;
-    color: var(--state-accent-fg);
-  }
-  .vemiy-ipcheck-start:hover {
-    background: var(--state-accent-bg-hover);
   }
   .vemiy-ipcheck-start:disabled {
     opacity: 0.55;
@@ -85,12 +80,11 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
     flex: 1;
     min-width: 0;
     padding-top: 0.6rem;
+    font-family: var(--tool-mono);
+    font-size: 0.78rem;
     word-break: break-word;
   }
   .vemiy-ipcheck-scorecard {
-    border: var(--app-card-stroke);
-    border-radius: var(--app-radius-card);
-    background: var(--app-glass-bg);
     padding: 1.1rem 1.2rem 1rem;
     margin-bottom: 0.85rem;
   }
@@ -104,8 +98,9 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
     font-size: 2.6rem;
     font-weight: 700;
     line-height: 1;
-    font-family: Consolas, Monaco, "Courier New", monospace;
+    font-family: var(--tool-mono);
     color: var(--content-meta);
+    font-variant-numeric: tabular-nums;
     transition: color 0.25s;
   }
   .vemiy-ipcheck-score-meta {
@@ -117,60 +112,68 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
   .vemiy-ipcheck-score-band {
     display: inline-block;
     align-self: flex-start;
-    padding: 0.16rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.82rem;
+    padding: 0.14rem 0.55rem;
+    border: 1px solid var(--line-divider);
+    border-radius: var(--app-radius-card, 0.25rem);
+    font-family: var(--tool-mono);
+    font-size: 0.72rem;
     font-weight: 600;
-    background: var(--btn-regular-bg);
+    background: transparent;
     color: var(--deep-text);
   }
   .vemiy-ipcheck-score-band.is-best {
-    background: rgba(34, 197, 94, 0.18);
+    background: rgba(34, 197, 94, 0.16);
+    border-color: rgba(74, 222, 128, 0.35);
     color: #4ade80;
   }
   .vemiy-ipcheck-score-band.is-good {
-    background: rgba(132, 204, 22, 0.18);
+    background: rgba(132, 204, 22, 0.16);
+    border-color: rgba(163, 230, 53, 0.35);
     color: #a3e635;
   }
   .vemiy-ipcheck-score-band.is-ok {
-    background: rgba(234, 179, 8, 0.18);
+    background: rgba(234, 179, 8, 0.16);
+    border-color: rgba(250, 204, 21, 0.35);
     color: #facc15;
   }
   .vemiy-ipcheck-score-band.is-warn {
-    background: rgba(249, 115, 22, 0.2);
+    background: rgba(249, 115, 22, 0.18);
+    border-color: rgba(251, 146, 60, 0.35);
     color: #fb923c;
   }
   .vemiy-ipcheck-score-band.is-bad {
-    background: rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(248, 113, 113, 0.35);
     color: #f87171;
   }
   .vemiy-ipcheck-score-band.is-worst {
-    background: rgba(220, 38, 38, 0.26);
+    background: rgba(220, 38, 38, 0.22);
+    border-color: rgba(239, 68, 68, 0.35);
     color: #ef4444;
   }
   .vemiy-ipcheck-score-desc {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     line-height: 1.5;
-    opacity: 0.68;
+    color: var(--content-meta);
   }
   .vemiy-ipcheck-track {
     position: relative;
-    height: 8px;
-    border-radius: 999px;
+    height: 6px;
+    border-radius: 2px;
     background: linear-gradient(90deg, #166534 0%, #22c55e 15%, #84cc16 25%, #eab308 40%, #f97316 50%, #dc2626 70%, #991b1b 100%);
   }
   .vemiy-ipcheck-track-mark {
     position: absolute;
     top: 50%;
     left: 0;
-    width: 14px;
-    height: 14px;
-    margin-left: -7px;
-    margin-top: -7px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
     border-radius: 50%;
-    background: #fff;
-    border: 2px solid #1a1a1c;
-    box-shadow: 0 0 0 1px var(--line-color);
+    background: var(--deep-text);
+    border: 2px solid var(--page-bg);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--tool-accent) 60%, transparent);
     opacity: 0;
     transition: left 0.35s ease, opacity 0.25s;
   }
@@ -178,9 +181,9 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
     position: relative;
     height: 1rem;
     margin-top: 0.35rem;
-    font-size: 0.7rem;
-    font-family: Consolas, Monaco, "Courier New", monospace;
-    opacity: 0.45;
+    font-size: 0.68rem;
+    font-family: var(--tool-mono);
+    color: var(--content-meta);
   }
   .vemiy-ipcheck-scale span {
     position: absolute;
@@ -201,10 +204,10 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
     display: flex;
     align-items: flex-start;
     gap: 0.7rem;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     line-height: 1.55;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--btn-plain-bg-active);
+    border-bottom: 1px solid var(--line-divider);
     min-width: 0;
   }
   .vemiy-ipcheck-row:last-child {
@@ -213,7 +216,9 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
   }
   .vemiy-ipcheck-key {
     flex: 0 0 6.4rem;
-    opacity: 0.6;
+    font-family: var(--tool-mono);
+    font-size: 0.76rem;
+    color: var(--content-meta);
     white-space: nowrap;
   }
   .vemiy-ipcheck-val {
@@ -223,14 +228,15 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
   }
   .vemiy-ipcheck-val em {
     font-style: normal;
-    opacity: 0.5;
-    font-size: 0.8rem;
+    color: var(--content-meta);
+    font-size: 0.78rem;
   }
   .vemiy-ipcheck-tag {
     display: inline-block;
-    padding: 0.08rem 0.45rem;
-    border-radius: 0.35rem;
-    font-size: 0.76rem;
+    padding: 0.06rem 0.4rem;
+    border-radius: var(--app-radius-card, 0.25rem);
+    font-family: var(--tool-mono);
+    font-size: 0.72rem;
     font-weight: 600;
     line-height: 1.5;
   }
@@ -247,7 +253,7 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
     color: #ff8a80;
   }
   .vemiy-ipcheck-tag.is-idle {
-    background: var(--line-color);
+    background: color-mix(in srgb, var(--primary) 6%, transparent);
     color: var(--content-meta);
   }
   .vemiy-ipcheck-exit-group {
@@ -258,9 +264,10 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
   }
   .vemiy-ipcheck-exit-label {
     margin: 0.5rem 0 0.25rem;
-    font-size: 0.75rem;
+    font-family: var(--tool-mono);
+    font-size: 0.72rem;
     font-weight: 600;
-    opacity: 0.6;
+    color: var(--content-meta);
     letter-spacing: 0.04em;
   }
   .vemiy-ipcheck-exit-row {
@@ -270,8 +277,8 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
   .vemiy-ipcheck-exit-row .vemiy-ipcheck-ip {
     flex: 1;
     min-width: 0;
-    font-family: Consolas, Monaco, "Courier New", monospace;
-    font-size: 0.8rem;
+    font-family: var(--tool-mono);
+    font-size: 0.78rem;
     word-break: break-all;
     overflow-wrap: anywhere;
     text-align: left;
@@ -284,9 +291,10 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
   }
   .vemiy-ipcheck-subtitle {
     margin: 0.9rem 0 0.45rem;
-    font-size: 0.85rem;
+    font-family: var(--tool-mono);
+    font-size: 0.76rem;
     font-weight: 600;
-    opacity: 0.75;
+    color: var(--content-meta);
   }
   .vemiy-ipcheck-exits {
     grid-column: 1 / -1;
@@ -304,13 +312,13 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
     align-items: center;
     justify-content: space-between;
     gap: 0.7rem;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     padding: 0.32rem 0;
   }
   .vemiy-ipcheck-lists.is-compact .vemiy-ipcheck-list-row {
     gap: 0.4rem;
     padding: 0;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     min-width: 0;
   }
   .vemiy-ipcheck-lists.is-compact .vemiy-ipcheck-list-name {
@@ -320,25 +328,25 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
   }
   .vemiy-ipcheck-lists.is-compact .vemiy-ipcheck-tag {
     flex-shrink: 0;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     padding: 0.04rem 0.32rem;
   }
   .vemiy-ipcheck-list-value {
-    font-size: 0.8rem;
-    opacity: 0.85;
+    font-size: 0.78rem;
+    color: var(--content-meta);
     text-align: right;
     word-break: break-word;
   }
-    .vemiy-ipcheck-note {
+  .vemiy-ipcheck-note {
     margin-top: 0.6rem;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     line-height: 1.55;
-    opacity: 0.55;
+    color: var(--content-meta);
   }
   .vemiy-ipcheck-list-name {
     min-width: 0;
     word-break: break-word;
-    opacity: 0.82;
+    color: var(--content-meta);
   }
   @media (max-width: 640px) {
     .vemiy-ipcheck-status {
@@ -350,10 +358,10 @@ const description = "出口 IP 归属、机房判定与黑名单命中。";
     }
     .vemiy-ipcheck-key {
       flex: 0 0 5.2rem;
-      font-size: 0.82rem;
+      font-size: 0.72rem;
     }
     .vemiy-ipcheck-row {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
   }
 </style>

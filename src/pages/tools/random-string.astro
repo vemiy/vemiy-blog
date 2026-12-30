@@ -50,98 +50,105 @@ const description = "生成安全 token、临时密码和一次性凭证。";
           <button class="vemiy-tool-mini-btn" id="vemiyCopyAllBtn">复制全部</button>
         </div>
       </div>
-      <textarea class="vemiy-tool-input vemiy-random-string-output" id="vemiyBatchOutput" rows="12" readonly wrap="off" placeholder="点击「生成」按钮，结果将显示在此处..."></textarea>
+      <textarea class="vemiy-tool-input vemiy-tool-terminal vemiy-random-string-output" id="vemiyBatchOutput" rows="12" readonly wrap="off" placeholder="点击「生成」按钮，结果将显示在此处..."></textarea>
     </div>
     <div class="vemiy-tool-foot">所有处理均在本地完成 - 数据不上传服务器</div>
   </div>
+  <script is:inline src="/js/tools/tools-common.js"></script>
   <script is:inline src="/js/tools/random-string.js"></script>
 </MainGridLayout>
 
 <style is:global>
-    /* 随机字符串工具专属样式 */
-    .vemiy-random-string-basic,
-    .vemiy-random-string-custom {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 1.2rem;
-    }
-    .vemiy-random-string-custom-item {
-      flex: 1;
-      min-width: 240px;
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-    .vemiy-random-string-custom-item .vemiy-tool-check {
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .vemiy-random-string-params {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-    }
-    .vemiy-random-string-param {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      flex: 0 1 auto;
-    }
-    .vemiy-random-string-param label {
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .vemiy-random-string-param .vemiy-tool-input {
-      width: 110px;
+  /* 随机字符串工具专属样式 */
+  .vemiy-random-string-basic,
+  .vemiy-random-string-custom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.2rem;
+  }
+  .vemiy-random-string-custom-item {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .vemiy-random-string-custom-item .vemiy-tool-check {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vemiy-random-string-params {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .vemiy-random-string-param {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    flex: 0 1 auto;
+  }
+  .vemiy-random-string-param label {
+    font-size: 0.82rem;
+    color: var(--content-meta);
+    white-space: nowrap;
+  }
+  .vemiy-random-string-param .vemiy-tool-input {
+    width: 110px;
+  }
+  .vemiy-random-string-actions {
+    display: flex;
+    flex: 1 1 200px;
+    gap: 0.7rem;
+  }
+  .vemiy-random-string-actions .vemiy-tool-btn {
+    flex: 1;
+  }
+  .vemiy-random-string-actions .vemiy-tool-btn-primary {
+    flex: 2;
+  }
+  .vemiy-random-string-output-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .vemiy-random-string-output-title {
+    font-family: var(--tool-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--content-meta);
+  }
+  .vemiy-tool textarea.vemiy-random-string-output {
+    min-height: 320px;
+    padding: 1rem 1.1rem;
+    resize: vertical;
+    white-space: pre;
+    overflow-x: auto;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .vemiy-random-string-actions,
+    .vemiy-random-string-output-head,
+    .vemiy-random-string-output-actions {
+      flex-direction: column;
+      align-items: stretch;
     }
     .vemiy-random-string-actions {
-      display: flex;
-      flex: 1 1 200px;
-      gap: 0.8rem;
+      flex-basis: auto;
     }
-    .vemiy-random-string-actions .vemiy-tool-btn {
-      flex: 1;
+    .vemiy-random-string-param {
+      flex-direction: column;
+      align-items: stretch;
     }
-    .vemiy-random-string-actions .vemiy-tool-btn-primary {
-      flex: 2;
+    .vemiy-random-string-param .vemiy-tool-input {
+      width: 100%;
     }
-    .vemiy-random-string-output-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .vemiy-random-string-output-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      opacity: 0.9;
-    }
-    .vemiy-random-string-output {
-      min-height: 320px;
-      resize: vertical;
-      white-space: pre;
-      overflow-x: auto;
-    }
-    @media (max-width: 900px) {
-      .vemiy-random-string-actions,
-      .vemiy-random-string-output-head,
-      .vemiy-random-string-output-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .vemiy-random-string-actions {
-        flex-basis: auto;
-      }
-      .vemiy-random-string-param {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .vemiy-random-string-param .vemiy-tool-input {
-        width: 100%;
-      }
-    }
+  }
 </style>

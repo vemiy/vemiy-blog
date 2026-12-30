@@ -93,30 +93,17 @@
     const copy = async () => {
       const txt = els.out.value.trim();
       if (!txt) return flash(els.cp, '无效内容', true);
-      try { await navigator.clipboard.writeText(txt); flash(els.cp, '复制成功'); }
-      catch {
-        const ta = document.createElement('textarea');
-        ta.value = txt; ta.style.cssText = 'position:fixed;top:-9999px';
-        document.body.appendChild(ta); ta.select();
-        document.execCommand('copy'); document.body.removeChild(ta);
-        flash(els.cp, '复制成功');
-      }
+      if (window.VemiyTools) await window.VemiyTools.copyText(txt);
+      flash(els.cp, '复制成功');
     };
 
     const download = () => {
       const txt = els.out.value.trim();
       if (!txt) return flash(els.dl, '无效内容', true);
-      try {
-        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const now = new Date();
-        const stamp = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}`;
-        a.href = url; a.download = `random-strings-${stamp}.txt`;
-        document.body.appendChild(a); a.click();
-        document.body.removeChild(a); URL.revokeObjectURL(url);
-        flash(els.dl, '下载成功');
-      } catch { flash(els.dl, '下载失败', true); }
+      const now = new Date();
+      const stamp = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}`;
+      if (window.VemiyTools) window.VemiyTools.downloadText(`random-strings-${stamp}.txt`, txt);
+      flash(els.dl, '下载成功');
     };
 
     const wheelBind = (el, min, max, fallback) => {
@@ -156,12 +143,6 @@
     generate();
   }
 
-  // 首屏加载与客户端路由切换后均执行初始化，函数内部保证幂等
-  if (!window.__vemiyRandomStringBound) {
-    window.__vemiyRandomStringBound = true;
-    document.addEventListener("DOMContentLoaded", initRandomString);
-    document.addEventListener("astro:page-load", initRandomString);
-    document.addEventListener("pjax:complete", initRandomString);
-  }
-  initRandomString();
+  if (window.VemiyTools) window.VemiyTools.initOnView("random-string", initRandomString);
+  else initRandomString();
 })();

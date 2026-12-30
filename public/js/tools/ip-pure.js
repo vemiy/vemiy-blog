@@ -1869,12 +1869,6 @@
     toolState.engine = createIpCheck(root);
   }
 
-  // 首屏加载与客户端路由切换后均执行初始化，函数内部保证幂等
-  if (!window.__vemiyIpCheckBound) {
-    window.__vemiyIpCheckBound = true;
-    document.addEventListener("DOMContentLoaded", initIpCheck);
-    document.addEventListener("astro:page-load", initIpCheck);
-    document.addEventListener("pjax:complete", initIpCheck);
-  }
-  initIpCheck();
+  if (window.VemiyTools) window.VemiyTools.initOnView("ip-pure", initIpCheck);
+  else initIpCheck();
 })();

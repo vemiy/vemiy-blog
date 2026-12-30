@@ -276,12 +276,6 @@
     toolState.stop = stop;
   }
 
-  // 首屏加载与客户端路由切换后均执行初始化，函数内部保证幂等
-  if (!window.__vemiyTunerBound) {
-    window.__vemiyTunerBound = true;
-    document.addEventListener("DOMContentLoaded", initTuner);
-    document.addEventListener("astro:page-load", initTuner);
-    document.addEventListener("pjax:complete", initTuner);
-  }
-  initTuner();
+  if (window.VemiyTools) window.VemiyTools.initOnView("tuner", initTuner);
+  else initTuner();
 })();

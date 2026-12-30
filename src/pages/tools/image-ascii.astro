@@ -1,0 +1,173 @@
+---
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/pages/tools-common.css";
+
+const title = "图片转 ASCII / 点阵扫描";
+const description =
+	"上传图片，在本地生成 ASCII 字符画或点阵扫描图，可调整宽度、对比度并复制导出。";
+---
+
+<MainGridLayout title={title} description={description}>
+  <header class="vemiy-tool-head-block">
+    <h2 class="vemiy-tool-title">{title}</h2>
+    <p class="vemiy-tool-desc">{description}</p>
+  </header>
+
+  <div class="vemiy-tool ascii-tool" id="asciiTool">
+    <div class="vemiy-tool-panel ascii-tool__bar">
+      <button class="vemiy-tool-btn vemiy-tool-btn-primary" id="asciiPickBtn" type="button">选择图片</button>
+      <input type="file" id="asciiFile" accept="image/*" hidden>
+      <span class="vemiy-tool-sub">拖拽图片到扫描区 · 所有处理均在浏览器本地完成</span>
+    </div>
+
+    <div class="vemiy-tool-panel vemiy-tool-dropzone ascii-tool__drop" id="asciiDrop">
+      <div class="ascii-tool__placeholder" id="asciiPlaceholder">
+        <span class="ascii-tool__hint">等待图像输入</span>
+        <span class="ascii-tool__sub">PNG / JPG / WebP / GIF 首帧</span>
+      </div>
+      <img id="asciiPreview" class="ascii-tool__preview" alt="" hidden>
+    </div>
+
+    <div class="vemiy-tool-panel ascii-tool__controls">
+      <label class="ascii-control ascii-control--mode">
+        <span>扫描模式</span>
+        <select id="asciiMode" class="vemiy-tool-input ascii-select">
+          <option value="ascii">ASCII 字符</option>
+          <option value="dot">点阵扫描</option>
+        </select>
+      </label>
+      <label class="ascii-control">
+        <span>宽度 <b id="asciiColsVal">96</b></span>
+        <input id="asciiCols" type="range" min="40" max="160" step="4" value="96">
+      </label>
+      <label class="ascii-control">
+        <span>对比度 <b id="asciiContrastVal">1.0</b></span>
+        <input id="asciiContrast" type="range" min="0.5" max="2.5" step="0.1" value="1">
+      </label>
+      <label class="ascii-control">
+        <span>点阵阈值 <b id="asciiThresholdVal">128</b></span>
+        <input id="asciiThreshold" type="range" min="0" max="255" step="1" value="128" disabled>
+      </label>
+      <label class="vemiy-tool-check ascii-check">
+        <input id="asciiInvert" type="checkbox">
+        <span>反色</span>
+      </label>
+      <div class="ascii-tool__actions">
+        <button class="vemiy-tool-mini-btn" id="asciiCopy" type="button" disabled>复制结果</button>
+        <button class="vemiy-tool-mini-btn" id="asciiDownload" type="button" disabled>下载 .txt</button>
+      </div>
+    </div>
+
+    <pre class="vemiy-tool-terminal ascii-output" id="asciiOutput"><span class="ascii-output__empty">// 尚未载入图像</span></pre>
+    <div class="vemiy-tool-foot">图片不会上传服务器</div>
+  </div>
+  <script is:inline src="/js/tools/tools-common.js"></script>
+  <script is:inline src="/js/tools/image-ascii.js"></script>
+</MainGridLayout>
+
+<style is:global>
+  .ascii-tool__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.85rem;
+  }
+  .ascii-tool__drop {
+    position: relative;
+    min-height: 200px;
+    max-height: 260px;
+    padding: 0.9rem;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+  }
+  .ascii-tool__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--content-meta);
+    font-family: var(--tool-mono);
+  }
+  .ascii-tool__hint {
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+  .ascii-tool__sub {
+    font-size: 0.72rem;
+  }
+  .ascii-tool__preview {
+    display: block;
+    max-width: 100%;
+    max-height: 228px;
+    width: auto;
+    height: auto;
+    border-radius: 0.3rem;
+    object-fit: contain;
+  }
+  .ascii-tool__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.75rem 1.1rem;
+    align-items: end;
+    margin-bottom: 0.85rem;
+  }
+  .ascii-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--content-meta);
+  }
+  .ascii-control b {
+    font-family: var(--tool-mono);
+    font-weight: 600;
+    color: var(--tool-accent);
+  }
+  .ascii-control input[type="range"] {
+    width: 100%;
+    accent-color: var(--tool-accent);
+  }
+  .ascii-select {
+    padding: 0.42rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  .ascii-check {
+    align-self: center;
+    font-size: 0.8rem;
+    color: var(--content-meta);
+  }
+  .ascii-tool__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-self: center;
+  }
+  .ascii-tool__actions .vemiy-tool-mini-btn {
+    min-width: 0;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.75rem;
+  }
+  .ascii-output {
+    margin: 0 0 0.85rem;
+    padding: 1rem 1.1rem;
+    min-height: 280px;
+    max-height: 68vh;
+    overflow: auto;
+    font-size: 0.62rem;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: pre;
+    tab-size: 1;
+  }
+  .ascii-output__empty {
+    color: var(--content-meta);
+    font-size: 0.78rem;
+    text-shadow: none;
+  }
+  @media (max-width: 767px) {
+    .ascii-output {
+      font-size: 0.5rem;
+    }
+  }
+</style>

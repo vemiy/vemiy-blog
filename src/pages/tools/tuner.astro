@@ -14,11 +14,11 @@ const description = "麦克风识别音高，附带标准音。";
 
   <div class="vemiy-tool vemiy-tuner" id="vemiyTuner">
     <div class="vemiy-tool-head vemiy-tuner-head">
-      <button class="vemiy-tool-btn vemiy-tuner-start" id="vemiyTunerStart">开启麦克风</button>
+      <button class="vemiy-tool-btn vemiy-tool-btn-primary vemiy-tuner-start" id="vemiyTunerStart">开启麦克风</button>
       <div class="vemiy-tool-sub vemiy-tuner-sub" id="vemiyTunerStatus">点击开启麦克风开始识别音高</div>
     </div>
 
-    <div class="vemiy-tuner-dial" id="vemiyTunerDial">
+    <div class="vemiy-tool-panel vemiy-tuner-dial" id="vemiyTunerDial">
       <div class="vemiy-tuner-note" id="vemiyTunerNote">--</div>
       <div class="vemiy-tuner-octave" id="vemiyTunerOctave"></div>
       <div class="vemiy-tuner-cents" id="vemiyTunerCents">--</div>
@@ -46,138 +46,141 @@ const description = "麦克风识别音高，附带标准音。";
 
     <div class="vemiy-tool-foot vemiy-tuner-foot">所有处理均在本地完成 - 音频不上传服务器</div>
   </div>
+  <script is:inline src="/js/tools/tools-common.js"></script>
   <script is:inline src="/js/tools/tuner.js"></script>
 </MainGridLayout>
 
 <style is:global>
-    /* 调音器专属样式 */
-    .vemiy-tuner-start {
-      flex-shrink: 0;
-      border-color: var(--primary);
-      background: transparent;
-      color: var(--state-accent-fg);
-    }
-    .vemiy-tuner-start:hover {
-      background: var(--state-accent-bg-hover);
-    }
-    .vemiy-tuner-start.active {
-      background: var(--btn-regular-bg);
-      color: inherit;
+  /* 调音器专属样式 */
+  .vemiy-tuner-start {
+    flex-shrink: 0;
+  }
+  .vemiy-tuner-start.active {
+    border-color: var(--line-divider);
+    background: color-mix(in srgb, var(--tool-accent) 10%, transparent);
+    color: var(--deep-text);
+  }
+  .vemiy-tuner-dial {
+    padding: 2rem 1.4rem 1.4rem;
+    text-align: center;
+    margin-bottom: 0.85rem;
+  }
+  .vemiy-tuner-note {
+    font-family: var(--tool-mono);
+    font-size: 4.2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .vemiy-tuner-note.in-tune {
+    color: #4ade80;
+  }
+  .vemiy-tuner-octave {
+    font-family: var(--tool-mono);
+    font-size: 1rem;
+    color: var(--content-meta);
+    margin-top: 0.2rem;
+    min-height: 1.5rem;
+  }
+  .vemiy-tuner-cents {
+    font-family: var(--tool-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    min-height: 1.6rem;
+    color: var(--content-meta);
+    font-variant-numeric: tabular-nums;
+  }
+  .vemiy-tuner-track {
+    position: relative;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line-divider);
+    margin: 1.4rem auto 0.6rem;
+    max-width: 460px;
+  }
+  .vemiy-tuner-center {
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    width: 1px;
+    height: 16px;
+    background: var(--content-meta);
+    transform: translateX(-50%);
+  }
+  .vemiy-tuner-needle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--tool-accent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--tool-accent) 70%, transparent);
+    transform: translate(-50%, -50%);
+    transition: left 0.1s linear, background 0.2s;
+  }
+  .vemiy-tuner-needle.in-tune {
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+  }
+  .vemiy-tuner-scale {
+    display: flex;
+    justify-content: space-between;
+    max-width: 460px;
+    margin: 0 auto;
+    font-family: var(--tool-mono);
+    font-size: 0.7rem;
+    color: var(--content-meta);
+  }
+  .vemiy-tuner-freq {
+    margin-top: 1rem;
+    font-family: var(--tool-mono);
+    font-size: 0.8rem;
+    color: var(--content-meta);
+    font-variant-numeric: tabular-nums;
+  }
+  .vemiy-tuner-refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .vemiy-tuner-ref {
+    border: 1px solid var(--line-divider);
+    border-radius: var(--app-radius-card, 0.25rem);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 0.5rem 0.95rem;
+    font-family: var(--tool-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .vemiy-tuner-ref:hover {
+    border-color: var(--tool-accent);
+    background: color-mix(in srgb, var(--tool-accent) 8%, transparent);
+  }
+  .vemiy-tuner-ref.playing {
+    border-color: var(--tool-accent);
+    background: color-mix(in srgb, var(--tool-accent) 14%, transparent);
+    color: var(--tool-accent);
+  }
+  .vemiy-tuner-refrow {
+    margin-top: 0.9rem;
+  }
+  .vemiy-tuner-a4 {
+    margin: 0;
+    flex: 1;
+    min-width: 220px;
+  }
+  @media (max-width: 640px) {
+    .vemiy-tuner-note {
+      font-size: 3.2rem;
     }
     .vemiy-tuner-dial {
-      position: relative;
-      border: var(--app-card-stroke);
-      border-radius: var(--app-radius-card);
-      background: var(--app-glass-bg);
-      padding: 2rem 1.4rem 1.4rem;
-      text-align: center;
-      margin-bottom: 0.85rem;
+      padding: 1.5rem 1rem 1.1rem;
     }
-    .vemiy-tuner-note {
-      font-size: 4.6rem;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      transition: color 0.2s;
-    }
-    .vemiy-tuner-note.in-tune {
-      color: #49d17a;
-    }
-    .vemiy-tuner-octave {
-      font-size: 1.1rem;
-      opacity: 0.6;
-      margin-top: 0.2rem;
-      min-height: 1.5rem;
-    }
-    .vemiy-tuner-cents {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-top: 0.5rem;
-      min-height: 1.6rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .vemiy-tuner-track {
-      position: relative;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--btn-regular-bg);
-      margin: 1.4rem auto 0.6rem;
-      max-width: 460px;
-    }
-    .vemiy-tuner-center {
-      position: absolute;
-      left: 50%;
-      top: -7px;
-      width: 2px;
-      height: 18px;
-      background: var(--content-meta);
-      transform: translateX(-50%);
-    }
-    .vemiy-tuner-needle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--primary);
-      transform: translate(-50%, -50%);
-      transition: left 0.1s linear, background 0.2s;
-    }
-    .vemiy-tuner-needle.in-tune {
-      background: #49d17a;
-    }
-    .vemiy-tuner-scale {
-      display: flex;
-      justify-content: space-between;
-      max-width: 460px;
-      margin: 0 auto;
-      font-size: 0.76rem;
-      opacity: 0.5;
-    }
-    .vemiy-tuner-freq {
-      margin-top: 1rem;
-      font-size: 0.86rem;
-      opacity: 0.65;
-      font-variant-numeric: tabular-nums;
-    }
-    .vemiy-tuner-refs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .vemiy-tuner-ref {
-      border: none;
-      border-radius: 999px;
-      background: var(--btn-regular-bg);
-      color: inherit;
-      cursor: pointer;
-      padding: 0.55rem 1.05rem;
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    .vemiy-tuner-ref:hover {
-      background: var(--btn-regular-bg-hover);
-    }
-    .vemiy-tuner-ref.playing {
-      background: var(--state-accent-bg-hover);
-      color: var(--state-accent-fg);
-    }
-    .vemiy-tuner-refrow {
-      margin-top: 0.9rem;
-    }
-    .vemiy-tuner-a4 {
-      margin: 0;
-      flex: 1;
-      min-width: 220px;
-    }
-    @media (max-width: 640px) {
-      .vemiy-tuner-note {
-        font-size: 3.4rem;
-      }
-      .vemiy-tuner-dial {
-        padding: 1.5rem 1rem 1.1rem;
-      }
-    }
+  }
 </style>

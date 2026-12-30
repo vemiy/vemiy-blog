@@ -91,7 +91,7 @@
         flashButton(button, '无颜色', true);
         return;
       }
-      navigator.clipboard.writeText(text)
+      (window.VemiyTools ? window.VemiyTools.copyText(text) : navigator.clipboard.writeText(text))
         .then(() => flashButton(button, '已复制'))
         .catch(() => flashButton(button, '失败', true));
     }
@@ -133,12 +133,6 @@
     els.colorPreview.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
   }
 
-  // 首屏加载与客户端路由切换后均执行初始化，函数内部保证幂等
-  if (!window.__vemiyImageColorBound) {
-    window.__vemiyImageColorBound = true;
-    document.addEventListener("DOMContentLoaded", initImageColor);
-    document.addEventListener("astro:page-load", initImageColor);
-    document.addEventListener("pjax:complete", initImageColor);
-  }
-  initImageColor();
+  if (window.VemiyTools) window.VemiyTools.initOnView("image-color", initImageColor);
+  else initImageColor();
 })();
