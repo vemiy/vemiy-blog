@@ -111,6 +111,8 @@ const topbarLabel = topbarTitle ?? resolveTopbarLabel(Astro.url.pathname);
 
 <FpsCounter />
 
+<script is:inline src="/js/pnp-data.js" defer></script>
+
 <NavMenuPanel links={resolveNavMenuLinks()} />
 
 <script is:inline>

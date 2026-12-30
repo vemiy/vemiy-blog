@@ -8,12 +8,17 @@ const posts = await getSortedPosts();
 const contacts = profileConfig.links;
 const latest = posts.slice(0, 4);
 
-const tiles = [
-	{ label: "NAS", sub: "自托管与存储", cls: "a" },
-	{ label: "建站", sub: "Cloudflare · Astro", cls: "b" },
-	{ label: "软件", sub: "系统与工具", cls: "c" },
-	{ label: "折腾", sub: "踩坑与复盘", cls: "d" },
-];
+const pnp = {
+	generated: "2026-12-29",
+	status: "暂停更新",
+	headline:
+		"Not-Equal checks map counting widths PSD ranks and SDP lifting bounds",
+	checked: 303861,
+	participants: 1869,
+	eq: { checked: 14152, inWork: 187, refuted: 1131, lines: "3 条暂缓" },
+	neq: { checked: 14793, inWork: 228, refuted: 181, lines: "2 条推进中" },
+};
+const nf = (value: number) => value.toLocaleString("en-US");
 ---
 
 <section class="home-app">
@@ -51,15 +56,73 @@ const tiles = [
 			</div>
 		</div>
 
-		<div class="home-app__mosaic" aria-hidden="true">
-			{
-				tiles.map((tile) => (
-					<div class:list={["home-app__tile", `home-app__tile--${tile.cls}`]}>
-						<span class="home-app__tile-label">{tile.label}</span>
-						<span class="home-app__tile-sub">{tile.sub}</span>
-					</div>
-				))
-			}
+		<div class="home-app__mosaic" aria-label="P vs NP 研究进度">
+			<a class="home-app__tile home-app__tile--a pnp-tile" href="/pnp/">
+				<div class="pnp-tile__head">
+					<span class="pnp-tile__tag">P vs NP</span>
+					<span class="pnp-status is-paused" data-pnp-status>
+						<i aria-hidden="true"></i>
+						<span data-pnp="status">{pnp.status}</span>
+					</span>
+				</div>
+				<p class="pnp-tile__question">
+					验证答案容易<br />
+					找到答案是否也同样容易？
+				</p>
+				<div class="pnp-tile__total">
+					<span class="pnp-tile__total-label">全部项目累计已校验</span>
+					<strong class="pnp-tile__total-num" data-pnp="checked">{nf(pnp.checked)}</strong>
+				</div>
+				<div class="pnp-tile__foot">
+					<span>数据源 OpenGoat</span>
+					<span>快照 <time data-pnp="generated">{pnp.generated}</time></span>
+				</div>
+			</a>
+
+			<a class="home-app__tile home-app__tile--b pnp-tile" href="/pnp/">
+				<div class="pnp-tile__head">
+					<span class="pnp-tile__tag pnp-tile__tag--eq">P = NP 方向</span>
+				</div>
+				<div class="pnp-tile__metric">
+					<span class="pnp-tile__metric-label">被推翻的尝试</span>
+					<strong class="pnp-tile__metric-num" data-pnp="eq-refuted">{nf(pnp.eq.refuted)}</strong>
+				</div>
+				<dl class="pnp-stats pnp-stats--compact">
+					<div><dt>进行中</dt><dd data-pnp="eq-inwork">{nf(pnp.eq.inWork)}</dd></div>
+					<div><dt>已校验</dt><dd data-pnp="eq-checked">{nf(pnp.eq.checked)}</dd></div>
+					<div><dt>路线</dt><dd class="pnp-stats__text" data-pnp="eq-lines">{pnp.eq.lines}</dd></div>
+				</dl>
+			</a>
+
+			<a class="home-app__tile home-app__tile--c pnp-tile" href="/pnp/">
+				<div class="pnp-tile__head">
+					<span class="pnp-tile__tag pnp-tile__tag--neq">P ≠ NP 方向</span>
+				</div>
+				<div class="pnp-tile__metric">
+					<span class="pnp-tile__metric-label">被推翻的尝试</span>
+					<strong class="pnp-tile__metric-num" data-pnp="neq-refuted">{nf(pnp.neq.refuted)}</strong>
+				</div>
+				<dl class="pnp-stats pnp-stats--compact">
+					<div><dt>进行中</dt><dd data-pnp="neq-inwork">{nf(pnp.neq.inWork)}</dd></div>
+					<div><dt>已校验</dt><dd data-pnp="neq-checked">{nf(pnp.neq.checked)}</dd></div>
+					<div><dt>路线</dt><dd class="pnp-stats__text" data-pnp="neq-lines">{pnp.neq.lines}</dd></div>
+				</dl>
+			</a>
+
+			<a class="home-app__tile home-app__tile--d pnp-tile" href="/pnp/">
+				<div class="pnp-tile__head">
+					<span class="pnp-tile__tag">最新进展</span>
+					<span class="pnp-tile__origin">
+						OpenGoat 原文
+						<Icon name="material-symbols:arrow-outward-rounded" class="pnp-tile__arrow" />
+					</span>
+				</div>
+				<p class="pnp-tile__headline" data-pnp="headline">{pnp.headline}</p>
+				<div class="pnp-tile__foot">
+					<span><b data-pnp="participants">{nf(pnp.participants)}</b> 位参与者</span>
+					<span class="pnp-tile__more">详情 →</span>
+				</div>
+			</a>
 		</div>
 	</div>
 

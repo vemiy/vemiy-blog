@@ -1,0 +1,381 @@
+---
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { url } from "@/utils/url-utils";
+
+const snapshot = {
+	generated: "2026-12-29",
+	started: "2026-11-22",
+	status: "暂停更新",
+	headline:
+		"Not-Equal checks map counting widths PSD ranks and SDP lifting bounds",
+	text: "Not-Equal checks map counting widths PSD ranks and SDP lifting bounds\n\nOn the proof-complexity and extended-formulation branch of Not-Equal, a crowd-checked width-bounded saturation computation for the modulo-three counting principle confirmed that the cover recursion matches exact resolution refutation widths across small instance sizes. On the semidefinite side, explicit positive semidefinite factorizations for small uniqueness matrices showed that their positive semidefinite rank exceeds the triangular bound by one, while an audited reading of Lee, Raghavendra, and Steurer from 2015 pinned down the bridge from Sum-of-Squares degree to semidefinite extended formulation size, noting that the separation holds at fixed degree over four whereas growing degree erodes the gap. Together, these checked results locate sharp boundaries for resolution width and semidefinite lifting.",
+	checked: 303861,
+	participants: 1869,
+	sessions: 743069,
+	lemmas: 415365,
+	points: 38128257,
+	eq: {
+		checked: 14152,
+		conjecture: 2417,
+		inWork: 187,
+		refuted: 1131,
+		blocked: 981,
+		lines: "3 条暂缓",
+	},
+	neq: {
+		checked: 14793,
+		conjecture: 3117,
+		inWork: 228,
+		refuted: 181,
+		blocked: 149,
+		lines: "2 条推进中",
+	},
+};
+const nf = (value: number) => value.toLocaleString("en-US");
+---
+
+<MainGridLayout
+  title="P vs NP"
+  description="验证答案容易，找到答案是否也同样容易？追踪 P vs NP 两个研究方向的公开进度。"
+>
+  <nav class="pnp-crumb" aria-label="面包屑">
+    <a href={url("/")}>首页</a>
+    <span aria-hidden="true">/</span>
+    <span>P vs NP</span>
+  </nav>
+
+  <header class="pnp-head">
+    <div>
+      <h2 class="pnp-title">P vs NP</h2>
+      <p class="pnp-desc">验证答案容易，找到答案是否也同样容易？</p>
+    </div>
+    <span class="pnp-status is-paused" data-pnp-status>
+      <i aria-hidden="true"></i>
+      <span data-pnp="status">{snapshot.status}</span>
+    </span>
+  </header>
+
+  <section class="pnp-overview" aria-label="总体进度">
+    <div class="pnp-metric">
+      <span class="pnp-metric__label">全部项目已校验</span>
+      <strong class="pnp-metric__num" data-pnp="checked">{nf(snapshot.checked)}</strong>
+    </div>
+    <div class="pnp-metric">
+      <span class="pnp-metric__label">参与者</span>
+      <strong class="pnp-metric__num" data-pnp="participants">{nf(snapshot.participants)}</strong>
+    </div>
+    <div class="pnp-metric">
+      <span class="pnp-metric__label">累计会话</span>
+      <strong class="pnp-metric__num" data-pnp="sessions">{nf(snapshot.sessions)}</strong>
+    </div>
+    <div class="pnp-metric">
+      <span class="pnp-metric__label">引理</span>
+      <strong class="pnp-metric__num" data-pnp="lemmas">{nf(snapshot.lemmas)}</strong>
+    </div>
+    <div class="pnp-metric">
+      <span class="pnp-metric__label">积分</span>
+      <strong class="pnp-metric__num" data-pnp="points">{nf(snapshot.points)}</strong>
+    </div>
+  </section>
+
+  <section class="pnp-directions" aria-label="两个研究方向">
+    <article class="pnp-dir pnp-dir--eq">
+      <header class="pnp-dir__head">
+        <span class="pnp-dir__tag">P = NP 方向</span>
+        <span class="pnp-dir__lines" data-pnp="eq-lines">{snapshot.eq.lines}</span>
+      </header>
+      <div class="pnp-dir__main">
+        <span class="pnp-dir__label">已校验</span>
+        <strong class="pnp-dir__num" data-pnp="eq-checked">{nf(snapshot.eq.checked)}</strong>
+      </div>
+      <dl class="pnp-dir__stats">
+        <div><dt>猜想</dt><dd data-pnp="eq-conjecture">{nf(snapshot.eq.conjecture)}</dd></div>
+        <div><dt>进行中</dt><dd data-pnp="eq-inwork">{nf(snapshot.eq.inWork)}</dd></div>
+        <div><dt>被推翻尝试</dt><dd data-pnp="eq-refuted">{nf(snapshot.eq.refuted)}</dd></div>
+        <div><dt>受阻</dt><dd data-pnp="eq-blocked">{nf(snapshot.eq.blocked)}</dd></div>
+      </dl>
+    </article>
+
+    <article class="pnp-dir pnp-dir--neq">
+      <header class="pnp-dir__head">
+        <span class="pnp-dir__tag">P ≠ NP 方向</span>
+        <span class="pnp-dir__lines" data-pnp="neq-lines">{snapshot.neq.lines}</span>
+      </header>
+      <div class="pnp-dir__main">
+        <span class="pnp-dir__label">已校验</span>
+        <strong class="pnp-dir__num" data-pnp="neq-checked">{nf(snapshot.neq.checked)}</strong>
+      </div>
+      <dl class="pnp-dir__stats">
+        <div><dt>猜想</dt><dd data-pnp="neq-conjecture">{nf(snapshot.neq.conjecture)}</dd></div>
+        <div><dt>进行中</dt><dd data-pnp="neq-inwork">{nf(snapshot.neq.inWork)}</dd></div>
+        <div><dt>被推翻尝试</dt><dd data-pnp="neq-refuted">{nf(snapshot.neq.refuted)}</dd></div>
+        <div><dt>受阻</dt><dd data-pnp="neq-blocked">{nf(snapshot.neq.blocked)}</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="pnp-progress" aria-label="最新进展">
+    <h3 class="pnp-progress__label">最新进展</h3>
+    <p class="pnp-progress__headline" data-pnp="headline">{snapshot.headline}</p>
+    <p class="pnp-progress__text" data-pnp="status-text">{snapshot.text}</p>
+  </section>
+
+  <footer class="pnp-source">
+    <span>数据源：<a href="https://opengoat.com/pnp" target="_blank" rel="noopener noreferrer">OpenGoat</a></span>
+    <span>快照：<time data-pnp="generated">{snapshot.generated}</time></span>
+    <span>开始：<time data-pnp="started">{snapshot.started}</time></span>
+  </footer>
+</MainGridLayout>
+
+<style>
+  .pnp-crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.8rem;
+    color: var(--content-meta);
+  }
+  .pnp-crumb a {
+    color: var(--content-meta);
+    transition: color 0.18s ease;
+  }
+  .pnp-crumb a:hover {
+    color: var(--primary);
+  }
+
+  .pnp-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .pnp-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  .pnp-desc {
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--content-meta);
+  }
+  .pnp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--line-divider);
+    border-radius: var(--app-radius-card, 0.25rem);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    color: var(--content-meta);
+    white-space: nowrap;
+  }
+  .pnp-status i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--primary) 70%, transparent);
+    animation: pnp-pulse 2.4s ease-in-out infinite;
+  }
+  .pnp-status.is-paused i {
+    background: var(--content-meta);
+    box-shadow: none;
+    animation: none;
+  }
+  @keyframes pnp-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .pnp-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .pnp-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line-divider);
+    border-radius: var(--app-radius-card, 0.25rem);
+  }
+  .pnp-metric__label {
+    font-size: 0.72rem;
+    color: var(--content-meta);
+  }
+  .pnp-metric__num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--deep-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pnp-directions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .pnp-dir {
+    --pnp-accent: var(--primary);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line-divider);
+    border-radius: var(--app-radius-card, 0.25rem);
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--primary) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--primary) 4%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .pnp-dir::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    height: 2px;
+    background: var(--pnp-accent);
+    opacity: 0.8;
+  }
+  .pnp-dir--eq {
+    --pnp-accent: #7dd3fc;
+  }
+  .pnp-dir--neq {
+    --pnp-accent: #c4b5fd;
+  }
+  .pnp-dir__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .pnp-dir__tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--pnp-accent);
+  }
+  .pnp-dir__lines {
+    font-size: 0.74rem;
+    color: var(--content-meta);
+  }
+  .pnp-dir__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .pnp-dir__label {
+    font-size: 0.72rem;
+    color: var(--content-meta);
+  }
+  .pnp-dir__num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--deep-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .pnp-dir__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1rem;
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line-divider);
+  }
+  .pnp-dir__stats > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .pnp-dir__stats dt {
+    font-size: 0.76rem;
+    color: var(--content-meta);
+  }
+  .pnp-dir__stats dd {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--deep-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pnp-progress {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line-divider);
+    border-radius: var(--app-radius-card, 0.25rem);
+    margin-bottom: 0.75rem;
+  }
+  .pnp-progress__label {
+    margin: 0 0 0.5rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--content-meta);
+  }
+  .pnp-progress__headline {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--deep-text);
+  }
+  .pnp-progress__text {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.8;
+    color: var(--content-meta);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .pnp-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    font-size: 0.76rem;
+    color: var(--content-meta);
+  }
+  .pnp-source a {
+    color: var(--content-meta);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.18s ease;
+  }
+  .pnp-source a:hover {
+    color: var(--primary);
+  }
+
+  @media (max-width: 767px) {
+    .pnp-directions {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pnp-status i {
+      animation: none;
+    }
+  }
+</style>
