@@ -227,3 +227,27 @@ body.wallpaper-transparent .custom-md {
   }
 }
 
+/* 文章内嵌图片：限制最大宽高并靠左排列 */
+.custom-md img.post-narrow-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 26rem);
+  max-height: 30rem;
+  margin: 1.25rem 0;
+  border-radius: 0.45rem;
+}
+
+/* 并排图片组：同一行排列，靠左对齐 */
+.custom-md .post-img-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.custom-md .post-img-row img.post-narrow-img {
+  margin: 0;
+}
+

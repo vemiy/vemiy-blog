@@ -90,7 +90,7 @@ export const friendsConfig: FriendGroup[] = [
 				desc: "永不言败，砥砺前行",
 			},
 			{
-				title: "风·墨",
+				title: "风·影",
 				siteurl: "https://Vind.ink",
 				imgurl: "https://Vind.ink/icon.png",
 				desc: "风舞弦，墨凝影",
