@@ -30,12 +30,25 @@
     }
   }
 
-  function setStatus(paused) {
-    setText("status", paused ? "暂停更新" : "运行中");
+  function setStatus(label, paused) {
+    setText("status", label);
     var nodes = document.querySelectorAll("[data-pnp-status]");
     for (var i = 0; i < nodes.length; i += 1) {
       nodes[i].classList.toggle("is-paused", paused);
     }
+  }
+
+  function resolveStatus(notice) {
+    var title = (notice && notice.title) || "";
+    var text = (notice && notice.text) || "";
+    var combined = (title + " " + text).toLowerCase();
+    if (/back at work|live again|resumed|恢复/.test(combined)) {
+      return { label: "恢复中", paused: false };
+    }
+    if (/paused|deep research/.test(combined)) {
+      return { label: "暂停更新", paused: true };
+    }
+    return { label: "运行中", paused: false };
   }
 
   function fetchJson(url) {
@@ -177,9 +190,8 @@
       setText("headline", headline);
       setText("status-text", bodyText);
     }
-    var notice = head.notice || {};
-    var noticeText = (notice.title || "") + " " + (notice.text || "");
-    setStatus(/paused|deep research/i.test(noticeText));
+    var state = resolveStatus(head.notice);
+    setStatus(state.label, state.paused);
   }
 
   function refresh() {
