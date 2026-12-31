@@ -14,6 +14,7 @@ const totalPosts = categories.reduce((sum, cat) => sum + cat.count, 0);
     <AppPanel
         title={i18n(I18nKey.categories)}
         desc={`${i18n(I18nKey.allCategories)} · ${totalPosts} ${i18n(I18nKey.postsCount)}`}
+        headingLevel="h1"
     />
 
     {

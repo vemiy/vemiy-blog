@@ -116,9 +116,9 @@ const minutes = remarkPluginFrontmatter.minutes;
   <div
     class:list={[
       "post-card-content",
-      "pl-4 md:pl-9 pr-4 md:pr-2 pt-4 md:pt-7 pb-4 md:pb-7 relative flex flex-col h-full",
+      "pl-4 md:pl-9 pr-4 md:pr-6 pt-4 md:pt-7 pb-4 md:pb-7 relative flex flex-col h-full",
       {
-        "w-full md:w-[calc(100%-52px-12px)]": !hasCover,
+        "w-full": !hasCover,
         "w-full md:w-[calc(100%-var(--coverWidth)-1.5rem)]": hasCover,
       },
     ]}
@@ -288,7 +288,7 @@ const minutes = remarkPluginFrontmatter.minutes;
     right: 0.5rem !important;
     width: 9rem !important;
     aspect-ratio: auto !important;
-    border-radius: 0.75rem !important;
+    border-radius: var(--app-radius-card, 0) !important;
   }
 
   /* 封面在左侧：封面改钉左边，内容用 margin-left:auto 推到右边并镜像内边距 */
@@ -317,7 +317,7 @@ const minutes = remarkPluginFrontmatter.minutes;
   }
 
   :global(.list-mode) .no-cover .post-card-content {
-    width: calc(100% - 52px - 12px) !important;
+    width: 100% !important;
   }
 
   :global(.list-mode) .post-card-enter-btn {
@@ -347,7 +347,7 @@ const minutes = remarkPluginFrontmatter.minutes;
       bottom: 1rem !important;
       right: 1rem !important;
       width: var(--coverWidth) !important;
-      border-radius: 0.75rem !important;
+      border-radius: var(--app-radius-card, 0) !important;
     }
 
     /* 封面在左侧：内边距完全镜像右侧模式（靠封面那侧 0.5rem，靠卡片边缘那侧 2.25rem） */
@@ -388,7 +388,7 @@ const minutes = remarkPluginFrontmatter.minutes;
     }
 
     :global(.list-mode) .no-cover .post-card-content {
-      width: calc(100% - 52px - 12px) !important;
+      width: 100% !important;
     }
 
     :global(.list-mode) .post-card-enter-btn {
@@ -417,7 +417,7 @@ const minutes = remarkPluginFrontmatter.minutes;
     right: auto !important;
     width: 100% !important;
     margin: 0 !important;
-    border-radius: var(--radius-large) var(--radius-large) 0 0 !important;
+    border-radius: var(--app-radius-card, 0) !important;
     max-height: none !important;
     aspect-ratio: 2/1 !important;
   }
@@ -426,7 +426,7 @@ const minutes = remarkPluginFrontmatter.minutes;
   :global(.grid-mode) .post-card-wrapper.grid-cover-inset .post-card-image {
     width: calc(100% - var(--grid-card-padding, 1rem) * 2) !important;
     margin: var(--grid-card-padding, 1rem) var(--grid-card-padding, 1rem) 0 !important;
-    border-radius: 0.75rem !important;
+    border-radius: var(--app-radius-card, 0) !important;
   }
 
   :global(.grid-mode) .description {
@@ -445,7 +445,7 @@ const minutes = remarkPluginFrontmatter.minutes;
   }
 
   :global(.grid-mode) .no-cover .post-card-content {
-    width: calc(100% - 52px - 12px) !important;
+    width: 100% !important;
   }
 
   :global(.grid-mode) .post-card-enter-btn {

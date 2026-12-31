@@ -22,7 +22,7 @@ npx @deepseek-ai/dsh web
 
 它的核心理念是"一切皆插件"：模型、工具、技能、会话、沙箱、子代理，整个智能体的每个环节都可以换成插件。
 
-<img src="https://img.vemiy.com/img/bba6cbad-70dd-41a3-8b1c-affb67694b3a.webp" alt="dsh的Web UI" width="1920" height="1017">
+<img src="https://img.vemiy.com/img/bba6cbad-70dd-41a3-8b1c-affb67694b3a.webp" alt="dsh的Web UI" width="1920" height="1017" loading="lazy" decoding="async">
 
 ## 初体验
 
@@ -42,7 +42,7 @@ Harness 直接给了一套 Web 界面，会话、文件、任务状态都很清�
 
 这点是印象最深的：遇到需要做决定的地方，它不会自己擅做主张，而是停下来出现一个提问，弹出几个选项让用户选择。
 
-<img src="https://img.vemiy.com/img/a07d6f7e-322d-4a54-ae8a-b2d110d31f31.webp" alt="dsh的提问功能" width="950" height="402">
+<img src="https://img.vemiy.com/img/a07d6f7e-322d-4a54-ae8a-b2d110d31f31.webp" alt="dsh的提问功能" width="950" height="402" loading="lazy" decoding="async">
 
 ### 配置模型
 

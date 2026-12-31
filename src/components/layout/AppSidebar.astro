@@ -64,7 +64,7 @@ const quick = [
 <aside class="app-shell__sidebar" id="app-sidebar">
 	<div class="app-side__brand-row">
 		<a class="app-side__brand" href="/">
-			<img src={siteLogo} alt={siteConfig.title} />
+			<img src={siteLogo} alt={siteConfig.title} width="68" height="26" />
 		</a>
 		<button
 			class="app-side__collapse"
@@ -139,7 +139,7 @@ const quick = [
 
 	<div class="app-side__bottom">
 		<div class="app-side__user">
-			<img src={profileConfig.avatar} alt={profileConfig.name} />
+			<img src={profileConfig.avatar} alt={profileConfig.name} width="28" height="28" />
 			<div>
 				<div class="app-side__user-name">{profileConfig.name}</div>
 				<div class="app-side__user-meta">本站作者</div>
@@ -288,7 +288,7 @@ const quick = [
 </script>
 
 <link rel="stylesheet" href="/css/odometer-theme-minimal.css" />
-<script is:inline src="/js/odometer.min.js"></script>
+<script is:inline src="/js/odometer.min.js" defer></script>
 <script is:inline>
 	(function () {
 		function tick() {
@@ -309,19 +309,23 @@ const quick = [
 			};
 			var set = function (id, value) {
 				var node = document.getElementById(id);
-				if (!node || node.__rtV === value) return;
-				node.__rtV = value;
+				if (!node) return;
 				if (!node.__rtOdo && window.Odometer) {
 					try {
 						node.__rtOdo = new window.Odometer({
 							el: node,
+							value: Number(value),
 							format: "d",
-							duration: 450, // 动画时长
+							duration: 450,
 						});
+						node.__rtV = value;
+						return;
 					} catch (error) {
 						node.__rtOdo = null;
 					}
 				}
+				if (node.__rtV === value) return;
+				node.__rtV = value;
 				node.innerHTML = value;
 			};
 			set("rt-d", String(days));
@@ -335,7 +339,6 @@ const quick = [
 		tick();
 		if (window.__siteRuntimeTimer) clearInterval(window.__siteRuntimeTimer);
 		window.__siteRuntimeTimer = setInterval(tick, 1000);
-		document.addEventListener("pjax:complete", tick);
 		document.addEventListener("swup:page:view", tick);
 	})();
 </script>

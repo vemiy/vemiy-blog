@@ -3,6 +3,12 @@
 # 带内容哈希的资源：文件名随内容变化，可安全长期强缓存。
 # 不带哈希的资源：文件名固定，必须每次向服务器校验，否则改版后浏览器仍执行旧代码。
 
+# 基础安全响应头
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
 # ── 带哈希：一年强缓存 ─────────────────────────────
 
 /_astro/*

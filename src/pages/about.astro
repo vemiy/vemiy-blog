@@ -39,7 +39,7 @@ const jsonLd = buildProfilePage({
 <MainGridLayout title={title} description={description}>
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <AppPanel title={title} desc={description}>
+    <AppPanel title={title} desc={description} headingLevel="h1">
         <Markdown class="mt-2">
             <Content />
             <section id="privacy">

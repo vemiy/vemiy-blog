@@ -72,7 +72,7 @@
         background: var(--admonitions-color-caution)
 
   img
-    border-radius: 0.45rem
+    border-radius: var(--app-radius-card, 0)
 
   hr
     border-color: var(--line-divider)
@@ -80,7 +80,7 @@
 
   iframe
     display: block
-    border-radius: 0.45rem
+    border-radius: var(--app-radius-card, 0)
     margin: 1.25rem auto
     max-width: 100%
 
@@ -225,7 +225,7 @@ a.card-github.fetch-waiting
     margin-left: -0.1rem
 
   .gc-description, .gc-infobar
-    border-radius: 0.35rem
+    border-radius: var(--app-radius-card, 0)
 
 a.card-github.fetch-error
   pointer-events: all
@@ -293,7 +293,7 @@ a.card-github.fetch-error
     max-width: 100%
     max-height: 420px
     height: auto
-    border-radius: 0.35rem
+    border-radius: var(--app-radius-card, 0)
     user-select: none
     transition: transform 0.12s ease-out
 
@@ -373,7 +373,7 @@ a.card-github.fetch-error
     background: transparent
     color: var(--state-accent-fg)
     border: 1px solid var(--primary)
-    border-radius: 4px
+    border-radius: var(--app-radius-card, 0)
     cursor: pointer
     transition: background 0.2s ease
 
@@ -415,7 +415,7 @@ a.card-github.fetch-error
   width: 28px
   height: 28px
   border: none
-  border-radius: 6px
+  border-radius: var(--app-radius-card, 0)
   background: var(--btn-regular-bg)
   color: var(--btn-content)
   font-size: 14px
@@ -478,13 +478,13 @@ a.card-github.fetch-error
   background: rgba(255, 255, 255, 0.1)
   backdrop-filter: blur(12px)
   padding: 6px
-  border-radius: 10px
+  border-radius: var(--app-radius-card, 0)
 
   .diagram-ctrl-btn
     width: 36px
     height: 36px
     font-size: 18px
-    border-radius: 8px
+    border-radius: var(--app-radius-card, 0)
     background: rgba(255, 255, 255, 0.15)
     color: #fff
 
@@ -620,7 +620,7 @@ a.card-wiki-link
     margin: 0
     align-self: stretch
     overflow: hidden
-    border-radius: 0.45rem
+    border-radius: var(--app-radius-card, 0)
 
     img
       display: block

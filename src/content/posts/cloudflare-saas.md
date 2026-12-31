@@ -80,7 +80,7 @@ category: "建站"
 - 验证方式：`TXT 验证`
 - 自定义源服务器：`origin.example.com`
 
-<img src="https://img.vemiy.com/img/78eb6847-f4fa-4879-8388-f6d0a4ce041c.webp" alt="自定义主机名" width="1357" height="1027">
+<img src="https://img.vemiy.com/img/78eb6847-f4fa-4879-8388-f6d0a4ce041c.webp" alt="自定义主机名" width="1357" height="1027" loading="lazy" decoding="async">
 
 添加 `www.example.com` 这个自定义主机名后，底下会给出一条 TXT 验证记录，复制下来。
 
@@ -90,7 +90,7 @@ category: "建站"
 - 名称：按 Cloudflare 提示填写
 - 值：按 Cloudflare 提示填写
 
-<img src="https://img.vemiy.com/img/8ab36721-c10c-4de0-af9a-05bb6ae4a8fe.webp" alt="TXT验证" width="1309" height="561">
+<img src="https://img.vemiy.com/img/8ab36721-c10c-4de0-af9a-05bb6ae4a8fe.webp" alt="TXT验证" width="1309" height="561" loading="lazy" decoding="async">
 
 ## 三、配置汇总
 

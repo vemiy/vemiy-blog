@@ -21,7 +21,7 @@ html.dark {
 /* 文章列表卡片：列表项样式，透明 + 细线，悬停填充 */
 #post-list-container .post-card-wrapper.card-base {
 	border: 1px solid var(--line-divider);
-	border-radius: 0;
+	border-radius: var(--app-radius-card, 0);
 	background: transparent;
 	transition:
 		border-color 0.2s ease,
@@ -108,7 +108,7 @@ html.dark {
 	width: 100%;
 	padding: 0.625rem 1rem 0.625rem 2.5rem;
 	border: 1px solid var(--line-divider);
-	border-radius: 0;
+	border-radius: var(--app-radius-card, 0);
 	background: transparent;
 	color: inherit;
 	font-size: 0.875rem;
@@ -144,4 +144,68 @@ html.dark {
 	margin-top: 0.3rem;
 	font-size: 0.88rem;
 	color: var(--content-meta);
+}
+
+/* Twikoo 评论区暗色与直角样式 */
+#tcomment .tk-input__inner,
+#tcomment input.tk-input__inner,
+#tcomment .tk-textarea__inner,
+#tcomment .tk-input-group__prepend,
+#tcomment .tk-input-group__append,
+#tcomment .tk-input-group__append .tk-button,
+#tcomment .tk-button,
+#tcomment .tk-avatar,
+#tcomment .tk-preview-container,
+#tcomment .tk-tag,
+#tcomment .tk-error,
+#tcomment .OwO .OwO-body,
+#tcomment .OwO .OwO-bar,
+#tcomment .OwO .OwO-item,
+#tcomment .tk-owo-preview-panel {
+	border-radius: var(--app-radius-card, 0) !important;
+}
+
+/* 友链与工具列表卡片同步圆角令牌 */
+.friend-card,
+.friend-card__avatar,
+.friends-info > div,
+.friends-copy,
+.friends-template,
+.vemiy-tools-item,
+.vemiy-tools-icon {
+	border-radius: var(--app-radius-card, 0);
+}
+
+#tcomment .tk-input__inner::placeholder,
+#tcomment .tk-textarea__inner::placeholder,
+#tcomment .tk-input__count {
+	color: rgba(255, 255, 255, 0.55);
+}
+
+#tcomment .tk-button--primary {
+	background-color: var(--primary);
+	border-color: var(--primary);
+	color: var(--primary-fg);
+}
+
+#tcomment .tk-button--primary:hover:not(.is-disabled) {
+	opacity: 0.9;
+}
+
+#tcomment .tk-button--primary.is-disabled {
+	background-color: rgba(255, 255, 255, 0.14);
+	border-color: rgba(255, 255, 255, 0.18);
+	color: rgba(255, 255, 255, 0.62);
+}
+
+#tcomment .tk-sort-item {
+	padding: 0.3rem 0.5rem;
+}
+
+#tcomment .tk-action-link {
+	padding: 0.25rem 0.45rem;
+}
+
+#tcomment .tk-footer {
+	padding-bottom: 1.5rem;
 }

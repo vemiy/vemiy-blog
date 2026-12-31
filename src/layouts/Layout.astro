@@ -282,7 +282,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f5f5f5" />
+    <meta name="theme-color" content="#111111" />
     {
       favicons.map((favicon) => (
         <link
@@ -391,11 +391,6 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 
       // 代码高亮固定使用暗色主题
       document.documentElement.setAttribute("data-theme", darkTheme);
-
-      const browserThemeMeta = document.querySelector('meta[name="theme-color"]');
-      if (browserThemeMeta) {
-        browserThemeMeta.setAttribute("content", "#111111");
-      }
 
       // 设置卡片透明度（全屏透明模式下使用），优先使用用户自定义值
       const storedCardOpacity = localStorage.getItem("overlayCardOpacity");
@@ -548,12 +543,13 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
     {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
     <ConfigCarrier />
-    <MusicManager />
+    {(musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar) && (
+      <MusicManager />
+    )}
     <slot />
 
-    <!-- 播放器视图脚本：必须在 <slot /> 之后（解析到它时所有 widget 的 DOM 要已存在），
-         且在 MusicManager 之后（swup 重跑按文档顺序，window.__fireflyMusic 得先就位） -->
-    {(musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar !== false) && (
+    <!-- 播放器视图脚本 -->
+    {(musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar) && (
       <MusicPlayerView />
     )}
 

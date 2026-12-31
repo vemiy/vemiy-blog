@@ -58,6 +58,7 @@ if (process.env.NODE_ENV === "development") {
 	setMaxListeners(20);
 }
 
+const isDev = process.argv.includes("dev");
 const adapter = process.env.CF_WORKERS
 	? cloudflare({
 			prerenderEnvironment: "node",
@@ -129,10 +130,10 @@ export default defineConfig({
 			smoothScrolling: {
 				animateScroll: { betweenPages: false, samePage: true, samePageWithHash: true },
 			},
-			cache: true,
+			cache: !isDev,
 			preload: {
-				hover: true,
-				visible: true,
+				hover: !isDev,
+				visible: false,
 			},
 			accessibility: true,
 			// 换页保留旧样式表与 Twikoo 运行时注入的样式

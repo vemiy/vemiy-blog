@@ -8,7 +8,7 @@ html {
 /* 卡片外形令牌 */
 :root {
 	/* 卡片圆角 */
-	--app-radius-card: 0.25rem;
+	--app-radius-card: 0;
 	/* 卡片描边 */
 	--app-card-stroke: 1px solid var(--line-divider);
 	/* 文章目录栏宽度与间距 */
@@ -18,7 +18,7 @@ html {
 
 /* 设计令牌：内页统一以这套变量取值，避免各处硬编码 */
 .app-shell {
-	--app-radius: 0.25rem;
+	--app-radius: 0;
 	--app-gap: 0.9rem;
 	--app-pad: 1.25rem;
 	--app-sidebar-width: 17.5rem;
@@ -120,9 +120,9 @@ html {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 2.25rem;
-	height: 2.25rem;
-	border-radius: 0.35rem;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: var(--app-radius-card);
 	color: var(--primary);
 	background: color-mix(in srgb, var(--primary) 12%, transparent);
 	transition: background 0.18s ease;
@@ -326,7 +326,7 @@ html {
 	width: 2.5rem;
 	height: 2.5rem;
 	flex-shrink: 0;
-	border-radius: 0.45rem;
+	border-radius: var(--app-radius-card);
 	color: var(--primary);
 	background: color-mix(in srgb, var(--primary) 14%, transparent);
 }
@@ -411,7 +411,7 @@ html {
 	margin-left: auto;
 	width: 2rem;
 	height: 2rem;
-	border-radius: 0.35rem;
+	border-radius: var(--app-radius-card);
 	color: var(--content-meta);
 	transition:
 		color 0.18s ease,
@@ -464,7 +464,7 @@ html {
 	justify-content: center;
 	width: 2rem;
 	height: 2rem;
-	border-radius: 0.35rem;
+	border-radius: var(--app-radius-card);
 	color: var(--primary);
 	background: color-mix(in srgb, var(--primary) 14%, transparent);
 	flex-shrink: 0;
@@ -599,16 +599,16 @@ html {
 .app-side__stats {
 	display: flex;
 	flex-direction: column;
-	gap: 0.2rem;
-	padding: 0.45rem 0.4rem 0.2rem;
+	gap: 0.25rem;
+	padding: 0.5rem 0.4rem 0.2rem;
 	border-top: 1px solid var(--line-divider);
-	font-size: 0.68rem;
+	font-size: 0.72rem;
 	line-height: 1.5;
 	color: var(--content-meta);
 }
 
 .app-side__stats-label {
-	opacity: 0.75;
+	opacity: 1;
 }
 
 .app-side__stats-time {
@@ -802,7 +802,7 @@ html {
 	}
 
 	.app-shell__content {
-		padding: 1rem;
+		padding: 1rem 1rem 3rem;
 	}
 
 	/* 移动端文章正文与外层留白共用，取消额外内缩 */

@@ -175,7 +175,7 @@ body.wallpaper-transparent .expressive-code .ec-collapse__gradient {
 .rehype-code-group .rcg-tab:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
-  border-radius: 0.2rem;
+  border-radius: var(--app-radius-card, 0);
 }
 
 /* 面板内的代码块贴合标签栏，去掉 markdown 默认的上下外边距 */
@@ -299,7 +299,7 @@ body.wallpaper-transparent .expressive-code .ec-collapse__gradient {
 /* 代码块主题变量 */
 html.dark .expressive-code {
   --ff-code-bg: #171717;
-  --ec-brdRad: 0.375rem;
+  --ec-brdRad: 0;
   --ec-brdWd: 1px;
   --ec-brdCol: var(--line-divider);
   --ec-codeBg: var(--ff-code-bg);
@@ -317,8 +317,7 @@ html.dark .expressive-code .frame .header {
   padding: 0 8px;
   background: var(--ff-code-bg);
   border: 1px solid var(--ec-brdCol);
-  border-radius: calc(var(--ec-brdRad) + var(--ec-brdWd))
-    calc(var(--ec-brdRad) + var(--ec-brdWd)) 0 0;
+  border-radius: 0;
 }
 
 /* 终端窗口圆点 */
@@ -374,7 +373,7 @@ html.dark .expressive-code .frame .copy button {
   gap: 0;
   align-self: center;
   border: 1px solid var(--line-color);
-  border-radius: 0.35rem;
+  border-radius: var(--app-radius-card, 0);
   background: color-mix(in srgb, var(--card-bg) 70%, transparent);
   opacity: 0.9 !important;
   pointer-events: auto !important;

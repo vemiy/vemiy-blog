@@ -169,8 +169,13 @@
     setText("generated", dateOnly(head.generated_at));
     setText("started", dateOnly(head.started_at));
     if (head.status) {
-      setText("headline", head.status.headline || "");
-      setText("status-text", head.status.text || "");
+      var headline = String(head.status.headline || "").trim();
+      var bodyText = String(head.status.text || "").trim();
+      if (headline && bodyText.indexOf(headline) === 0) {
+        bodyText = bodyText.slice(headline.length).trim();
+      }
+      setText("headline", headline);
+      setText("status-text", bodyText);
     }
     var notice = head.notice || {};
     var noticeText = (notice.title || "") + " " + (notice.text || "");

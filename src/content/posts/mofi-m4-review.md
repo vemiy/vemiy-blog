@@ -16,7 +16,7 @@ category: 生活
 
 我选的是**白色款 + CNC 边框**。拿到手里质感真的很不错。屏幕是 4.26 寸的，轻松塞进口袋。
 
-<img class="post-narrow-img" src="https://img.vemiy.com/img/b2184a03-76e5-40fb-8a1c-28db4aded579.webp" alt="墨菲 M4 CNC 边框白色款" width="1440" height="1920">
+<img class="post-narrow-img" src="https://img.vemiy.com/img/b2184a03-76e5-40fb-8a1c-28db4aded579.webp" alt="墨菲 M4 CNC 边框白色款" width="1440" height="1920" loading="lazy" decoding="async">
 
 赠送了一个透明软壳，四个角都有防摔的保护，还有挂绳孔。
 
@@ -30,7 +30,7 @@ category: 生活
 
 这块屏幕支持**触屏**。前光可以**调节亮度和色温**，白天也可以直接关闭前光。
 
-<img class="post-narrow-img" src="https://img.vemiy.com/img/92264670-9700-41f9-bc81-39922184bb26.webp" alt="墨菲 M4 黑暗环境阅读" width="1440" height="1920">
+<img class="post-narrow-img" src="https://img.vemiy.com/img/92264670-9700-41f9-bc81-39922184bb26.webp" alt="墨菲 M4 黑暗环境阅读" width="1440" height="1920" loading="lazy" decoding="async">
 
 到手赠送了一张膜，贴上之后感觉有点糊。后来听说网购平台上的第三方膜会更清晰一些，打算用完这张换一张试试。
 
@@ -48,7 +48,7 @@ category: 生活
 
 到手之后，我直接刷了一遍《三体》全集。字距行距调好之后，阅读体验很舒服，没有大屏的那种一眼全是字的晕的感觉，也没有手机 LED 的刺眼。
 
-<img class="post-narrow-img" src="https://img.vemiy.com/img/e775a776-6d6d-46bd-b972-dd2f1af38265.webp" alt="墨菲 M4 阅读小说" width="1440" height="1920">
+<img class="post-narrow-img" src="https://img.vemiy.com/img/e775a776-6d6d-46bd-b972-dd2f1af38265.webp" alt="墨菲 M4 阅读小说" width="1440" height="1920" loading="lazy" decoding="async">
 
 ## 五、总结
 

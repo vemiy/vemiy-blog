@@ -41,17 +41,16 @@
   }
 
   a:not(.no-styling) {
-    @apply relative bg-none font-medium text-(--primary) underline decoration-(--link-underline) decoration-1 decoration-dashed underline-offset-4;
+    @apply relative bg-none font-medium text-(--primary) underline decoration-1 underline-offset-4;
+    text-decoration-color: color-mix(in srgb, var(--primary) 45%, transparent);
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
     word-break: break-word;
 
     &:hover,
     &:active {
-      @apply decoration-transparent;
       background: var(--btn-plain-bg-hover);
-      border-bottom: 1px dashed var(--link-hover);
-      text-decoration: none;
+      text-decoration-color: var(--primary);
     }
   }
 
@@ -171,13 +170,13 @@
     width: max-content;
     border-collapse: separate;
     border-spacing: 0;
-    border-radius: calc(var(--radius-large) - 0.5rem);
+    border-radius: var(--app-radius-card, 0);
     overflow: hidden;
   }
 
   .horizontal-scroll-container {
     @apply my-4;
-    border-radius: calc(var(--radius-large) - 0.5rem);
+    border-radius: var(--app-radius-card, 0);
   }
 
   .horizontal-scroll-container > table {
@@ -235,7 +234,7 @@ body.wallpaper-transparent .custom-md {
   max-width: min(100%, 26rem);
   max-height: 30rem;
   margin: 1.25rem 0;
-  border-radius: 0.45rem;
+  border-radius: var(--app-radius-card, 0);
 }
 
 /* 并排图片组：同一行排列，靠左对齐 */

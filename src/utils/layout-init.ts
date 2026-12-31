@@ -7,10 +7,6 @@ import {
 	initializeFloatingPanels,
 	setClickOutsideToClose,
 } from "@/utils/floating-panel-utils";
-import {
-	initFullscreenWallpaper,
-	syncFullscreenStateAfterInit,
-} from "@/utils/fullscreen-wallpaper-utils";
 import { initIconLoader } from "@/utils/icon-loader";
 import { initImageLoadFadeIn } from "@/utils/lqip-utils";
 import { initScroll } from "@/utils/scroll-utils";
@@ -27,52 +23,27 @@ export function initLayout(): void {
 
 	initializeFloatingPanels();
 
-	setClickOutsideToClose("display-setting", [
-		"display-setting",
-		"display-settings-switch",
-	]);
-	// nav-menu-panel 现为全屏抽屉（inset-0），点击外部永不触发且由遮罩点击关闭，
-	// 不再注册 click-outside（见 NavMenuPanel.astro 的 document 委托）。
 	setClickOutsideToClose("search-panel", [
 		"search-panel",
 		"search-bar",
 		"search-switch",
 	]);
-	setClickOutsideToClose("wallpaper-mode-panel", [
-		"wallpaper-mode-panel",
-		"wallpaper-mode-switch",
-	]);
-	setClickOutsideToClose("theme-mode-panel", [
-		"theme-mode-panel",
-		"scheme-switch",
-	]);
 
 	setupSwupTransitions();
-	initFullscreenWallpaper();
 	registerContentOverflowListeners();
 	initScroll();
 	initTouchCodeCopyReveal();
 
-	// 页面加载完成后初始化banner和内容溢出容器
 	if (document.readyState === "loading") {
 		document.addEventListener("DOMContentLoaded", () => {
 			scheduleContentOverflowEnhancements();
+			initWallpaperMode();
+			initIconLoader();
 		});
 	} else {
 		scheduleContentOverflowEnhancements();
-	}
-
-	// Initialize wallpaper mode
-	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", () => {
-			initWallpaperMode();
-			initIconLoader();
-			syncFullscreenStateAfterInit();
-		});
-	} else {
 		initWallpaperMode();
 		initIconLoader();
-		syncFullscreenStateAfterInit();
 	}
 
 	// 顶栏与侧栏在 swup 容器之外，切页后需与首次加载同样刷新标题与高亮

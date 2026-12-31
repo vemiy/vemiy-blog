@@ -8,7 +8,6 @@ import License from "@components/misc/License.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
-import "@/styles/banner-post.css";
 import {
 	getRelatedPosts,
 	getSeriesPosts,
@@ -65,9 +64,8 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
-
-const { remarkPluginFrontmatter } = await render(entry);
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
+const hasMath = /\$\$|\\\(|\\\[|(?<!\\)\$[^$\n]+\$/.test(entry.body ?? "");
 
 const bannerPostMeta = {
 	title: entry.data.title,
@@ -216,8 +214,8 @@ const seriesData = await getSeriesPosts(entry);
   bannerPostMeta={bannerPostMeta}
   articleDetail={true}
 >
-  <!-- KaTeX 按需加载 - 仅在文章页面 -->
-  <KatexManager slot="head" />
+  <!-- KaTeX 样式 -->
+  {hasMath && <KatexManager slot="head" />}
 
   <!-- og:article 结构化元数据 -->
   <meta slot="head" property="article:published_time" content={entry.data.published.toISOString()} />
@@ -287,14 +285,14 @@ const seriesData = await getSeriesPosts(entry);
               )}
             </div>
             <div class="absolute inset-x-0 bottom-0 px-6 md:px-9 pt-10 pb-3 bg-gradient-to-t from-black/80 via-black/45 to-transparent">
-              <div
+              <h1
                 data-pagefind-body
                 data-pagefind-weight="10"
                 data-pagefind-meta="title"
                 class="mb-2 text-xl md:text-2xl font-bold leading-tight text-white"
               >
                 {entry.data.title}
-              </div>
+              </h1>
               <PostMetadata
                 variant="cover"
                 className="gap-x-4 gap-y-1"
@@ -313,11 +311,11 @@ const seriesData = await getSeriesPosts(entry);
       {
         !usePostCoverOverlay && (
           <div
-            class="flex flex-row text-black/30 dark:text-white/30 gap-5 mb-3 transition"
+            class="flex flex-row text-(--content-meta) gap-5 mb-3 transition"
           >
             <div class="flex flex-row items-center">
               <div
-                class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
+                class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/60 dark:text-white/75 flex items-center justify-center mr-2"
               >
                 <Icon name="material-symbols:notes-rounded" />
               </div>
@@ -328,7 +326,7 @@ const seriesData = await getSeriesPosts(entry);
             </div>
             <div class="flex flex-row items-center">
               <div
-                class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
+                class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/60 dark:text-white/75 flex items-center justify-center mr-2"
               >
                 <Icon name="material-symbols:schedule-outline-rounded" />
               </div>
@@ -347,7 +345,7 @@ const seriesData = await getSeriesPosts(entry);
             {entry.data.password && (
               <div class="flex flex-row items-center">
                 <div
-                  class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
+                  class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/60 dark:text-white/75 flex items-center justify-center mr-2"
                 >
                   <Icon name="material-symbols:lock-outline" />
                 </div>
@@ -364,7 +362,7 @@ const seriesData = await getSeriesPosts(entry);
       {
         !usePostCoverOverlay && (
           <div class="relative">
-            <div
+            <h1
               data-pagefind-body
               data-pagefind-weight="10"
               data-pagefind-meta="title"
@@ -375,7 +373,7 @@ const seriesData = await getSeriesPosts(entry);
                         before:absolute before:top-3 before:-left-4.5"
             >
               {entry.data.title}
-            </div>
+            </h1>
           </div>
         )
       }
@@ -651,34 +649,38 @@ const seriesData = await getSeriesPosts(entry);
   }
 
   <script>
-    const card = document.getElementById('outdated-card');
-    const dateStr = card?.dataset.date;
+    function updateOutdatedCard() {
+      const card = document.getElementById("outdated-card");
+      const dateStr = card?.dataset.date;
+      if (!card || !dateStr) return;
 
-    if (card && dateStr) {
-      // 讀取伺服器給的日期，用原生 Date 算出差異天數（避免向客戶端打包整個 dayjs）
       const lastModified = new Date(dateStr);
       const daysDiff = Math.floor(
         (Date.now() - lastModified.getTime()) / 86400000,
       );
       const threshold = Number(card.dataset.threshold);
 
-      // 如果超過閾值，就顯示卡片與提示文字
       if (daysDiff >= threshold) {
-        card.classList.remove('hidden');
+        card.classList.remove("hidden");
 
         if (daysDiff >= 1) {
-          const textEl = document.getElementById('days-ago-text');
+          const textEl = document.getElementById("days-ago-text");
           if (textEl && textEl.dataset.template) {
-            textEl.textContent = `，${textEl.dataset.template.replace("{days}", daysDiff.toString())}`;
+            const cleanTemplate = textEl.dataset.template.replace(/^[,，\s]+/, "");
+            textEl.textContent = `，${cleanTemplate.replace("{days}", daysDiff.toString())}`;
           }
 
-          const warningEl = document.getElementById('outdated-warning');
+          const warningEl = document.getElementById("outdated-warning");
           if (warningEl) {
-            warningEl.classList.remove('hidden');
+            warningEl.classList.remove("hidden");
           }
         }
       }
     }
+
+    updateOutdatedCard();
+    document.addEventListener("astro:page-load", updateOutdatedCard);
+    document.addEventListener("swup:content:replace", updateOutdatedCard);
   </script>
 
   {
@@ -690,7 +692,7 @@ const seriesData = await getSeriesPosts(entry);
       href={entry.data.nextSlug ? getPostUrlBySlug(entry.data.nextSlug) : url("/")}
       class="w-full font-bold overflow-hidden active:scale-95"
     >
-      <div class="btn-card app-flat-card rounded w-full h-15 max-w-full px-4 flex items-center justify-start! gap-4">
+      <div class="btn-card app-flat-card rounded-(--app-radius-card) w-full h-15 max-w-full px-4 flex items-center justify-start! gap-4">
         <Icon
           name="material-symbols:chevron-left-rounded"
           class="text-[2rem] text-(--primary)"
@@ -705,7 +707,7 @@ const seriesData = await getSeriesPosts(entry);
       href={entry.data.prevSlug ? getPostUrlBySlug(entry.data.prevSlug) : url("/")}
       class="w-full font-bold overflow-hidden active:scale-95"
     >
-      <div class="btn-card app-flat-card rounded w-full h-15 max-w-full px-4 flex items-center justify-end! gap-4">
+      <div class="btn-card app-flat-card rounded-(--app-radius-card) w-full h-15 max-w-full px-4 flex items-center justify-end! gap-4">
         <div class="overflow-hidden transition text-ellipsis whitespace-nowrap max-w-[calc(100%-3rem)] text-black/75 dark:text-white/75">
           {entry.data.prevTitle || i18n(I18nKey.home)}
         </div>

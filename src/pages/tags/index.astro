@@ -17,6 +17,7 @@ const topTags = [...tags].sort((a, b) => b.count - a.count).slice(0, 10);
     <AppPanel
         title={i18n(I18nKey.tags)}
         desc={`${i18n(I18nKey.allTags)} · ${tags.length} ${i18n(I18nKey.tagsCount)}`}
+        headingLevel="h1"
     />
 
     {

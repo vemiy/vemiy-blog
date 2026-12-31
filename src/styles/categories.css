@@ -1,7 +1,7 @@
 /* 分类按钮基础样式 - MD3 Filled Tonal Chip 风格 */
 .category-pill {
   border: 1px solid color-mix(in srgb, var(--btn-content) 12%, transparent);
-  border-radius: 9999px;
+  border-radius: var(--app-radius-card, 0);
   color: var(--btn-content);
   background: color-mix(in srgb, var(--btn-content) 6%, transparent);
   font-weight: 500;
@@ -12,7 +12,7 @@
   font-weight: 600;
   opacity: 0.5;
   padding: 0.05rem 0.35rem;
-  border-radius: 9999px;
+  border-radius: var(--app-radius-card, 0);
   background: color-mix(in srgb, var(--btn-content) 10%, transparent);
 }
 .category-pill[data-category-name=""] {
@@ -61,8 +61,8 @@
 /* 仅作用于分类导航栏 */
 /* 友链 / 相册 / 书签导航页的筛选按钮保持胶囊 */
 html[data-category-style="rectangle"] .category-bar .category-pill {
-  border-radius: 0.45rem;
+  border-radius: var(--app-radius-card, 0);
 }
 html[data-category-style="rectangle"] .category-bar .category-pill .pill-count {
-  border-radius: 0.25rem;
+  border-radius: var(--app-radius-card, 0);
 }

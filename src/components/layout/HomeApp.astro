@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import { profileConfig } from "@/config/profileConfig";
 import { getSortedPosts } from "@/utils/content-utils";
+import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 import { getPostUrlBySlug } from "@/utils/url-utils";
 
 const posts = await getSortedPosts();
@@ -145,7 +146,7 @@ const nf = (value: number) => value.toLocaleString("en-US");
 							{post.data.category && (
 								<span class="home-app__card-cat">{post.data.category}</span>
 							)}
-							<span>{post.data.published.toISOString().slice(0, 10)}</span>
+							<span>{formatDateToYYYYMMDD(post.data.published)}</span>
 						</div>
 						<p class="home-app__card-desc">{post.data.description}</p>
 					</a>

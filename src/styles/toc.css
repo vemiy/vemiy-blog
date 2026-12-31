@@ -32,7 +32,7 @@
 	gap: 0.55rem;
 	text-decoration: none;
 	color: inherit;
-	border-radius: 0.25rem;
+	border-radius: var(--app-radius-card, 0);
 	transition:
 		background-color 0.14s ease,
 		transform 0.14s ease,
@@ -92,7 +92,7 @@
 	flex-shrink: 0;
 	width: 1.35rem;
 	height: 1.35rem;
-	border-radius: 0.25rem;
+	border-radius: var(--app-radius-card, 0);
 	font-size: 0.68rem;
 	font-weight: 700;
 	line-height: 1;
@@ -132,7 +132,7 @@
 	left: 0;
 	right: 0;
 	background: color-mix(in oklab, var(--toc-indicator-bg), transparent);
-	border-radius: 0.25rem;
+	border-radius: var(--app-radius-card, 0);
 	transition: top 0.18s ease, height 0.18s ease, opacity 0.14s ease;
 	box-shadow: none;
 	z-index: -1;
@@ -141,7 +141,7 @@
 @media (max-width: 768px) {
 	.toc-item {
 		padding: 0.44rem 0.58rem;
-		border-radius: 0.25rem;
+		border-radius: var(--app-radius-card, 0);
 	}
 
 	.toc-item.toc-level-1 {

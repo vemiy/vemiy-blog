@@ -6,16 +6,18 @@ interface Props {
 	title?: string;
 	desc?: string;
 	class?: string;
+	headingLevel?: "h1" | "h2";
 }
 
-const { title, desc, class: className } = Astro.props;
+const { title, desc, class: className, headingLevel = "h2" } = Astro.props;
+const HeadingTag = headingLevel;
 ---
 
 <section class:list={["app-panel", className]}>
 	{
 		(title || desc) && (
 			<header class="app-panel__head">
-				{title && <h2 class="app-panel__title">{title}</h2>}
+				{title && <HeadingTag class="app-panel__title">{title}</HeadingTag>}
 				{desc && <p class="app-panel__desc">{desc}</p>}
 			</header>
 		)
