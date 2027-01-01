@@ -10,8 +10,8 @@ const contacts = profileConfig.links;
 const latest = posts.slice(0, 4);
 
 const pnp = {
-	generated: "2026-12-31",
-	status: "恢复中",
+	generated: "2027-01-01",
+	status: "运行中",
 	headline:
 		"Not-Equal checks map counting widths PSD ranks and SDP lifting bounds",
 	checked: 303861,
@@ -61,7 +61,7 @@ const nf = (value: number) => value.toLocaleString("en-US");
 			<a class="home-app__tile home-app__tile--a pnp-tile" href="/pnp/">
 				<div class="pnp-tile__head">
 					<span class="pnp-tile__tag">P vs NP</span>
-					<span class="pnp-status is-paused" data-pnp-status>
+					<span class="pnp-status" data-pnp-status>
 						<i aria-hidden="true"></i>
 						<span data-pnp="status">{pnp.status}</span>
 					</span>

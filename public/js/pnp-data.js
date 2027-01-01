@@ -38,12 +38,22 @@
     }
   }
 
-  function resolveStatus(notice) {
+  function resolveStatus(head) {
+    var activeAgents =
+      head &&
+      typeof head.agents_now_total === "number" &&
+      isFinite(head.agents_now_total)
+        ? Math.floor(head.agents_now_total)
+        : 0;
+    if (activeAgents > 0) {
+      return { label: fmt(activeAgents) + " 个 Agent 运行中", paused: false };
+    }
+    var notice = head && head.notice;
     var title = (notice && notice.title) || "";
     var text = (notice && notice.text) || "";
     var combined = (title + " " + text).toLowerCase();
     if (/back at work|live again|resumed|恢复/.test(combined)) {
-      return { label: "恢复中", paused: false };
+      return { label: "运行中", paused: false };
     }
     if (/paused|deep research/.test(combined)) {
       return { label: "暂停更新", paused: true };
@@ -190,7 +200,7 @@
       setText("headline", headline);
       setText("status-text", bodyText);
     }
-    var state = resolveStatus(head.notice);
+    var state = resolveStatus(head);
     setStatus(state.label, state.paused);
   }
 
