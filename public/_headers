@@ -54,6 +54,9 @@
 /assets/images/*
   Cache-Control: public, max-age=604800
 
+/img/*
+  Cache-Control: public, max-age=604800
+
 /assets/fonts/*
   Cache-Control: public, max-age=2592000
 
